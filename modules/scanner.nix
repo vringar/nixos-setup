@@ -18,7 +18,7 @@
   #
   # eSCL endpoint verified at https://EPSON79D3A6.fritz.box:443/eSCL
   # (ScannerCapabilities -> 200, MakeAndModel "EPSON XP-970 Series").
-  airscanConf = pkgs.writeTextFile {
+  airscanConf = (pkgs.writeTextFile {
     name = "airscan-paperless.conf";
     destination = "/etc/sane.d/airscan.conf";
     text = ''
@@ -28,7 +28,11 @@
       [options]
         discovery = disable
     '';
-  };
+  }).overrideAttrs (old: {
+    # nixpkgs' sane module requires each extraBackends entry to name the
+    # backend it configures.
+    passthru = (old.passthru or {}) // {saneBackendNames = ["airscan"];};
+  });
 in {
   # The eSCL/WSD backend. hardware.sane puts a `scanimage` with this backend
   # registered onto the system PATH; the wrapper below deliberately does NOT

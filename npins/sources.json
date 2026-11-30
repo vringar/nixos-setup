@@ -57,9 +57,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "aaddf16e5a71b01be76617678b800d07dfa9e021",
-      "url": "https://github.com/bpmn-io/bpmnlint/archive/aaddf16e5a71b01be76617678b800d07dfa9e021.tar.gz",
-      "hash": "sha256-3B0n5v3Ag5PEsZzBoVxab6Fha82LoIKWSobaPTajcJk="
+      "revision": "2d3f24b146d85f926cda884eb000c7520341e3ff",
+      "url": "https://github.com/bpmn-io/bpmnlint/archive/2d3f24b146d85f926cda884eb000c7520341e3ff.tar.gz",
+      "hash": "sha256-Oqr2ElBJ/Dzrt7pCqrPN8J6JEgkbRnkoNwlUK9yev84="
     },
     "bpmnlint-aitools": {
       "type": "Git",
@@ -136,9 +136,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "a1293da7dd8e497e08d26173f97e2976b36a31ea",
-      "url": "https://github.com/nix-community/home-manager/archive/a1293da7dd8e497e08d26173f97e2976b36a31ea.tar.gz",
-      "hash": "sha256-awkBBs5ctFKgEYjpNGpi3t/VqF589n5EWfdinRb2gNI="
+      "revision": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
+      "url": "https://github.com/nix-community/home-manager/archive/5f5abf5eb8de62d954232f3797b5bf4505656b91.tar.gz",
+      "hash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ="
     },
     "htmx": {
       "type": "GitRelease",
@@ -151,10 +151,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v4.0.1",
-      "revision": "f3ae2450279f1fbe44a31eadfe64b2f88244d0b7",
-      "url": "https://api.github.com/repos/bigskysoftware/htmx/tarball/refs/tags/v4.0.1",
-      "hash": "sha256-CtDnTsXax/mSkd/3wvU36uUz/8WKwus1xlgAqc2oX8o="
+      "version": "v4.0.2",
+      "revision": "b3ad39a947fe6ee48dd5e9958959e24964dac430",
+      "url": "https://api.github.com/repos/bigskysoftware/htmx/tarball/refs/tags/v4.0.2",
+      "hash": "sha256-QGpGYoEk+bxflA3i3URrYrklw3qhvtlltO4HvE1czno="
     },
     "lix-module": {
       "type": "Git",
@@ -180,9 +180,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d435bc5e6549f92a55386c4f37908c5515206e4c",
-      "url": "https://git.lix.systems/lix-project/lix/archive/d435bc5e6549f92a55386c4f37908c5515206e4c.tar.gz",
-      "hash": "sha256-DVUPRZT7rKpGUwWb81Vriu+8dTKbNeJPQ+6bbMM4/a8="
+      "revision": "176f5a1413189abad0e0e6395a7dfd9cbb95c600",
+      "url": "https://git.lix.systems/lix-project/lix/archive/176f5a1413189abad0e0e6395a7dfd9cbb95c600.tar.gz",
+      "hash": "sha256-NuEKC1clgP4cLxHAAcM+ZslQhfomdyiojoGOePvTeAY="
     },
     "mcp": {
       "type": "Git",
@@ -192,9 +192,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6c44a7246629021241007975382bec0fa4640e6a",
+      "revision": "fc776426fb1b65db833df4fa8ac0e4539d7ce5aa",
       "url": null,
-      "hash": "sha256-JK3NEzcfJ6mgAOEDWfC2uvL1BU2ovECE6TCP/wxKbrA="
+      "hash": "sha256-rGRaFxPmHPnP56qE53H6zXNeOs7jSrR323RBZokdprY="
     },
     "nixGL": {
       "type": "Git",
@@ -213,8 +213,8 @@
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1119549.d5cc68339997/nixexprs.tar.xz",
-      "hash": "sha256-bTKSclXJAmo9qdxPedTBHUGr8awPr4BrbOoOutJsYIc="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.xz",
+      "hash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg="
     },
     "nucleus": {
       "type": "Git",

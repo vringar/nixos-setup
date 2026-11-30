@@ -121,7 +121,7 @@ in {
   # mkForce because the module defines this key; unlike UNOCONVERTER_BIN_PATH,
   # gotenberg's preFixup does NOT --set it, so the systemd-env value wins.
   systemd.services.gotenberg.environment.LIBREOFFICE_BIN_PATH = let
-    prog = "${config.services.gotenberg.libreoffice.package.unwrapped}/lib/libreoffice/program";
+    prog = "${config.services.gotenberg.libreoffice.package}/lib/libreoffice/program";
 
     # A first soffice.bin run against a fresh UserInstallation initialises the
     # profile and exits 81 (restart requested); keep the resulting profile. Assert

@@ -23,7 +23,7 @@ in
 
     src = sources.bpmnlint;
 
-    npmDepsHash = "sha256-JoE0tHbJIAVpPkB4vsyM7o/3vD0VOI4h2a93f7a4xT0=";
+    npmDepsHash = "sha256-PFfLy7y+nqRBZ703n06gYE327/TPP61+iNyB69Aez5A=";
 
     # bpmnlint has no build step — the CLI and lib are plain JS.
     dontNpmBuild = true;
