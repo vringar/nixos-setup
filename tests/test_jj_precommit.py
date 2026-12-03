@@ -1,4 +1,4 @@
-"""Tests for scripts/jj-precommit.sh against real jj repos and a stub pre-commit.
+"""Tests for scripts/jj-precommit.py against real jj repos and a stub pre-commit.
 
 The stub records what pre-commit would have seen (args, cwd, git env, and the
 tree `git ls-files` reports) so the tests assert on behaviour, not on the
@@ -9,11 +9,12 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).parent.parent / "scripts" / "jj-precommit.sh"
+SCRIPT = Path(__file__).parent.parent / "scripts" / "jj-precommit.py"
 
 pytestmark = pytest.mark.skipif(
     not (shutil.which("jj") and shutil.which("git")), reason="needs jj and git"
@@ -54,7 +55,9 @@ def env(tmp_path):
 
 
 def run(cmd, cwd, env, **kw):
-    return subprocess.run(cmd, cwd=cwd, env=env, text=True, capture_output=True, **kw)
+    return subprocess.run(
+        cmd, check=False, cwd=cwd, env=env, text=True, capture_output=True, **kw
+    )
 
 
 def jj(cwd, env, *args):
@@ -64,7 +67,7 @@ def jj(cwd, env, *args):
 
 
 def precommit(cwd, env, *args, **extra):
-    return run(["bash", str(SCRIPT), *args], cwd, {**env, **extra})
+    return run([sys.executable, str(SCRIPT), *args], cwd, {**env, **extra})
 
 
 def seen(env):
@@ -219,3 +222,27 @@ def test_ambient_git_env_does_not_leak_in(repo, env, tmp_path):
     r = precommit(repo, env, "--working", **bogus)
     assert r.returncode == 0, r.stderr
     assert seen(env)["ls_files"] == ["base.txt", "n.txt"]
+
+
+def test_inherited_git_work_tree_is_removed(repo, env, tmp_path):
+    write(repo, "n.txt")
+    r = precommit(repo, env, "--working", GIT_WORK_TREE=str(tmp_path))
+    assert r.returncode == 0, r.stderr
+    assert seen(env)["work_tree"] is None
+
+
+def test_revset_without_value_is_an_error(repo, env):
+    r = precommit(repo, env, "--revset")
+    assert r.returncode != 0
+    assert "--revset needs a value" in r.stderr
+
+
+def test_missing_pre_commit_is_reported(repo, env, tmp_path):
+    write(repo, "n.txt")
+    bare = tmp_path / "bare-bin"
+    bare.mkdir()
+    for tool in ("jj", "git"):
+        (bare / tool).symlink_to(shutil.which(tool))
+    r = precommit(repo, env, "--working", PATH=str(bare))
+    assert r.returncode != 0
+    assert "pre-commit: command not found" in r.stderr

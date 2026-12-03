@@ -38,7 +38,9 @@ in {
       pkgs.pre-commit
       pkgs.ripgrep
       pkgs.shellcheck
-      (pkgs.writeShellScriptBin "jj-precommit" (builtins.readFile ../scripts/jj-precommit.sh))
+      (pkgs.writeShellScriptBin "jj-precommit" ''
+        exec ${pkgs.python3}/bin/python3 ${../scripts/jj-precommit.py} "$@"
+      '')
       (pkgs.writeShellScriptBin "jj-check-ac" (builtins.readFile ../scripts/jj-check-ac.sh))
       (pkgs.writeShellScriptBin "jj-check-wip" (builtins.readFile ../scripts/jj-check-wip.sh))
       (pkgs.writeShellScriptBin "jj-push-revset" (builtins.readFile ../scripts/jj-push-revset.sh))
