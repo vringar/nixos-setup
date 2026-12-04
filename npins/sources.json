@@ -136,9 +136,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
-      "url": "https://github.com/nix-community/home-manager/archive/782454e2b534532bf0dfbd23227cd9c98a7a7f28.tar.gz",
-      "hash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw="
+      "revision": "d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c",
+      "url": "https://github.com/nix-community/home-manager/archive/d1cf0f656eb69a0d2806b8ca8c58eeaabb71de7c.tar.gz",
+      "hash": "sha256-glxniXYcE4w6t5i0SSfl2iRT1iNcT6n4J52KEZayFDA="
     },
     "htmx": {
       "type": "GitRelease",
@@ -180,9 +180,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "011a292bda9a02d44433b0d85fd570453f865173",
-      "url": "https://git.lix.systems/lix-project/lix/archive/011a292bda9a02d44433b0d85fd570453f865173.tar.gz",
-      "hash": "sha256-ygO+NNgDeafKrdfR9ONvYI60gMzwyKR3m+JhKa2TUpE="
+      "revision": "b5fba52c8153869c3e33145c21032bea83bcd0d9",
+      "url": "https://git.lix.systems/lix-project/lix/archive/b5fba52c8153869c3e33145c21032bea83bcd0d9.tar.gz",
+      "hash": "sha256-DUnDSVLxkWattJ1UAbk6zdOHvdpgzbFovr3QTkULA+g="
     },
     "mcp": {
       "type": "Git",

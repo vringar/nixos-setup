@@ -40,6 +40,17 @@ in
       pydantic
     ];
 
+    # Upstream's tests need the live FEEL API, which the build sandbox lacks, so
+    # run an offline smoke test instead (python packages run checkPhase after
+    # install): a stdio handshake against the installed executable, and the tools against a local fake API. It catches mcp/httpx
+    # version skew at build time.
+    doCheck = true;
+    checkPhase = ''
+      runHook preCheck
+      python ${./smoke_test.py} $out/bin/feel-mcp-server
+      runHook postCheck
+    '';
+
     meta = with pkgs.lib; {
       description = "MCP Server for FEEL expression validation using live API";
       homepage = "https://github.com/camunda/mcp";
