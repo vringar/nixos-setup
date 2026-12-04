@@ -1,18 +1,18 @@
 {pkgs}:
 pkgs.buildNpmPackage {
   pname = "c8ctl";
-  version = "4.7.0-alpha.3";
+  version = "4.8.0-alpha.5";
 
   src = pkgs.fetchurl {
-    url = "https://registry.npmjs.org/@camunda8/cli/-/cli-4.7.0-alpha.3.tgz";
-    hash = "sha256-/9Ea+EIHPAyRsS0p+uDORwtAzP5pv7zO/yRK/VIUQkQ=";
+    url = "https://registry.npmjs.org/@camunda8/cli/-/cli-4.8.0-alpha.5.tgz";
+    hash = "sha256-9bkiy60mMaW5WeVGGTbtrVwQmzWaQXbhEYRQyZuA9Cg=";
   };
   sourceRoot = "package";
 
   nodejs = pkgs.nodejs_22;
   nativeBuildInputs = [pkgs.python3];
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-3y8Afcbd0qMrOQPI88eMoYG/yUnP5o85KuBGzX8sVxU=";
+  npmDepsHash = "sha256-KlLwQcwD8tjpZz9J1G0tkVps/5MdbNen3aWhTON1oHY=";
   dontNpmBuild = true;
 
   postPatch = ''
@@ -24,6 +24,9 @@ pkgs.buildNpmPackage {
     package_json = Path("package.json")
     data = json.loads(package_json.read_text())
     data.pop("devDependencies", None)
+    # `npm pack` (run by npmInstallHook) triggers `prepare`, a dev git-hooks
+    # installer whose script the published tarball does not ship.
+    data.get("scripts", {}).pop("prepare", None)
     package_json.write_text(json.dumps(data, indent=2) + "\n")
     PY
   '';
