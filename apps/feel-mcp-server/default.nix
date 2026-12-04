@@ -5,7 +5,21 @@
   sources,
   ...
 }: let
-  python3Packages = pkgs.python3Packages;
+  # Upstream pins httpx==0.29.0 exactly and nixpkgs ships 0.28.x. A package-set
+  # override (not just this package's dependency) so that mcp and everything
+  # else in the closure agree on one httpx. Drop once nixpkgs reaches 0.29.
+  python = pkgs.python3.override {
+    packageOverrides = _: prev: {
+      httpx = prev.httpx.overridePythonAttrs (old: rec {
+        version = "0.29.0";
+        src = old.src.override {
+          tag = version;
+          hash = "sha256-Op7m33EiVKFkHi7BkMPo/fftdRowx6vfixUDTn+hp/s=";
+        };
+      });
+    };
+  };
+  python3Packages = python.pkgs;
 in
   python3Packages.buildPythonPackage {
     pname = "feel-mcp-server";
@@ -19,11 +33,6 @@ in
       setuptools
       wheel
     ];
-
-    # Upstream pins httpx==0.29.0 exactly; nixpkgs ships 0.28.x. The server only
-    # makes plain requests, so accept the older version. Drop once nixpkgs
-    # catches up.
-    pythonRelaxDeps = ["httpx"];
 
     dependencies = with python3Packages; [
       mcp
