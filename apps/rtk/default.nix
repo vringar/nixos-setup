@@ -8,7 +8,7 @@ pkgs.rustPlatform.buildRustPackage {
 
   src = sources.rtk;
 
-  cargoHash = "sha256-0VUc3Se3MdmffCkbCw2esLnmht9ZhwnmVCqxjudElfA=";
+  cargoHash = "sha256-rom7Axo1S0J8mqddO3K5qZdzlyBFKTVmkzXeZzLA1qU=";
 
   nativeBuildInputs = [pkgs.pkg-config];
   buildInputs = [pkgs.sqlite];
@@ -39,5 +39,10 @@ pkgs.rustPlatform.buildRustPackage {
     "--skip=a_passthrough_keeps_its_own_shell_flag"
     "--skip=positional_arguments_are_not_interpreted_by_a_shell"
     "--skip=summary_arguments_are_not_interpreted_by_a_shell"
+    # Their recording stubs start with `#!/usr/bin/env bash`, and the Nix build
+    # sandbox has no /usr/bin/env, so no stub ever runs and the oracle records
+    # nothing (the tests refuse to compare empty traces).
+    "--skip=a_rewrite_runs_the_same_programs"
+    "--skip=the_oracle_objects_to_a_rewrite_that_changes_what_runs"
   ];
 }
