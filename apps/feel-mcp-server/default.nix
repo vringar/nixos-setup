@@ -20,6 +20,11 @@ in
       wheel
     ];
 
+    # Upstream pins httpx==0.29.0 exactly; nixpkgs ships 0.28.x. The server only
+    # makes plain requests, so accept the older version. Drop once nixpkgs
+    # catches up.
+    pythonRelaxDeps = ["httpx"];
+
     dependencies = with python3Packages; [
       mcp
       httpx

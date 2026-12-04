@@ -136,9 +136,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "5f5abf5eb8de62d954232f3797b5bf4505656b91",
-      "url": "https://github.com/nix-community/home-manager/archive/5f5abf5eb8de62d954232f3797b5bf4505656b91.tar.gz",
-      "hash": "sha256-Udjs2j0EkvK+qGXKHRIQwXWRgzNBIl4oXSUktuOzbmQ="
+      "revision": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+      "url": "https://github.com/nix-community/home-manager/archive/782454e2b534532bf0dfbd23227cd9c98a7a7f28.tar.gz",
+      "hash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw="
     },
     "htmx": {
       "type": "GitRelease",
@@ -180,9 +180,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "176f5a1413189abad0e0e6395a7dfd9cbb95c600",
-      "url": "https://git.lix.systems/lix-project/lix/archive/176f5a1413189abad0e0e6395a7dfd9cbb95c600.tar.gz",
-      "hash": "sha256-NuEKC1clgP4cLxHAAcM+ZslQhfomdyiojoGOePvTeAY="
+      "revision": "011a292bda9a02d44433b0d85fd570453f865173",
+      "url": "https://git.lix.systems/lix-project/lix/archive/011a292bda9a02d44433b0d85fd570453f865173.tar.gz",
+      "hash": "sha256-ygO+NNgDeafKrdfR9ONvYI60gMzwyKR3m+JhKa2TUpE="
     },
     "mcp": {
       "type": "Git",
@@ -192,9 +192,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "fc776426fb1b65db833df4fa8ac0e4539d7ce5aa",
+      "revision": "9af0928951846432f2cfb289d48b113fe32488cc",
       "url": null,
-      "hash": "sha256-rGRaFxPmHPnP56qE53H6zXNeOs7jSrR323RBZokdprY="
+      "hash": "sha256-sAbBKA++V8IXmJIkdmExt0/00xoLmzSBO0EYp3hULXY="
     },
     "nixGL": {
       "type": "Git",
@@ -213,8 +213,8 @@
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.xz",
-      "hash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz",
+      "hash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4="
     },
     "nucleus": {
       "type": "Git",
