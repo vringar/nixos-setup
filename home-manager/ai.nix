@@ -132,6 +132,7 @@
   c8ctl-plugin-process-os = import ../apps/c8ctl-plugin-process-os {inherit pkgs;};
   dmnlint = import ../apps/dmnlint {inherit pkgs sources;};
   camundaSkills = sources.skills;
+  agenticSecurity = sources.agentic-security;
 
   workMcpServers = {
     camunda-docs = {
@@ -164,6 +165,8 @@
     cp -r ${nucleus}/skills/. $out/
     chmod -R u+w $out
     cp -r ${camundaSkills}/skills/. $out/
+    chmod -R u+w $out
+    cp -r ${agenticSecurity}/skills/. $out/
     chmod -R u+w $out
     cp -r ${skillsDir}/. $out/
     chmod -R u+w $out

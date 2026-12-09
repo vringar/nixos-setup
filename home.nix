@@ -25,15 +25,6 @@ in {
   nixpkgs.overlays = [
     (final: prev: {
       nixgl = import sources.nixGL {pkgs = final;};
-      # nixpkgs' opencode 2.4.1 carries a stale outputHash for its
-      # bun-installed node_modules, so the fixed-output build fails with a hash
-      # mismatch. Pin the hash it actually produces. Remove once nixpkgs
-      # refreshes it.
-      opencode = prev.opencode.overrideAttrs (old: {
-        node_modules = old.node_modules.overrideAttrs {
-          outputHash = "sha256-4PJINKZ1f5syNHT3xGezCX78GECIiCgKZG8BXm0Ethw=";
-        };
-      });
       # The RDP client fails to build in the pinned nixpkgs (cgo rejects
       # `-l:librdp_client.a`) and is only needed for desktop access; tsh does
       # not use it. Remove once nixpkgs builds it again.
