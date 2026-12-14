@@ -7,7 +7,7 @@
 
   home.packages = [
     pkgs.kdePackages.ksshaskpass
-    pkgs.jetbrains.pycharm
+    pkgs.pycharm
     pkgs.lmstudio
   ];
 
