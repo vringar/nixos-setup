@@ -204,9 +204,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "9af0928951846432f2cfb289d48b113fe32488cc",
+      "revision": "74fa2a62e94ec15d383344730bc58038ebea3961",
       "url": null,
-      "hash": "sha256-sAbBKA++V8IXmJIkdmExt0/00xoLmzSBO0EYp3hULXY="
+      "hash": "sha256-pe0e0vNnA/snr3hYKI0oBnvFOoNEqosKwupiEzhp+4E="
     },
     "nixGL": {
       "type": "Git",
@@ -225,8 +225,8 @@
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz",
-      "hash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz",
+      "hash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk="
     },
     "nucleus": {
       "type": "Git",
@@ -250,9 +250,9 @@
       },
       "branch": "trunk",
       "submodules": false,
-      "revision": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
-      "url": "https://github.com/nix-community/plasma-manager/archive/a19a2a029fa180911bd89c554dca1616e10f4c1d.tar.gz",
-      "hash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ="
+      "revision": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
+      "url": "https://github.com/nix-community/plasma-manager/archive/d6a5bbf2124e734318b295fc6ed482611bf210dc.tar.gz",
+      "hash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg="
     },
     "rtk": {
       "type": "GitRelease",
@@ -279,9 +279,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "214171cfd757c0201bbf15a842978a124929056f",
-      "url": "https://github.com/camunda/skills/archive/214171cfd757c0201bbf15a842978a124929056f.tar.gz",
-      "hash": "sha256-+fgLkZcZ74vQ/4d8jeRa5enm9iumQqaFkYZVVXQ9bWE="
+      "revision": "95b1455b6bbfb13768270a721218f8350d43cba0",
+      "url": "https://github.com/camunda/skills/archive/95b1455b6bbfb13768270a721218f8350d43cba0.tar.gz",
+      "hash": "sha256-35I5foaHZl5wuqzrh32aHzXV0Afp7FY8x1dwSSqQkBY="
     },
     "vetinari": {
       "type": "Git",
