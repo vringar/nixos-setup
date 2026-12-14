@@ -24,9 +24,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "6f26b4f6a60a549dc1d4dd84a041e3e97729a3fe",
+      "revision": "7f9869fdda2522dd6d32b59ac30398da7c8b6e87",
       "url": null,
-      "hash": "sha256-xAdvQSSnXPtccNPz9yd5REUmDHlK9cbX1xo4/ZotJBg="
+      "hash": "sha256-loJiCiVIc1gLKIExA+EQIq6vZMXdWGgoI9Ds/HHIpDU="
     },
     "bpmn-auto-layout": {
       "type": "GitRelease",
@@ -148,9 +148,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "e07373d2912055ee814b53067971ab098ac153d6",
-      "url": "https://github.com/nix-community/home-manager/archive/e07373d2912055ee814b53067971ab098ac153d6.tar.gz",
-      "hash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U="
+      "revision": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+      "url": "https://github.com/nix-community/home-manager/archive/e2161c597c8ffcb518c28dd47bbd16db28a7cc9c.tar.gz",
+      "hash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU="
     },
     "htmx": {
       "type": "GitRelease",
@@ -192,9 +192,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "f396b2a91d12a641bf65f9bb67634f1737696ce1",
-      "url": "https://git.lix.systems/lix-project/lix/archive/f396b2a91d12a641bf65f9bb67634f1737696ce1.tar.gz",
-      "hash": "sha256-BXDPng0bW97tnONqisF5J3yUjcJMCQAwTbuoN5LoG/s="
+      "revision": "cf93e375c154b1a6d51954401d2a320a34cbabfd",
+      "url": "https://git.lix.systems/lix-project/lix/archive/cf93e375c154b1a6d51954401d2a320a34cbabfd.tar.gz",
+      "hash": "sha256-Zuq/BCMLrHsOMUYUYaP+qeOjtUCIkRmhp92qm49U8Ww="
     },
     "mcp": {
       "type": "Git",
@@ -225,8 +225,8 @@
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1139489.a349d4b3ce42/nixexprs.tar.xz",
-      "hash": "sha256-/BtPGTioJrhfoKmAmXocXl74Wx/yhWGm0HCiJ/Fvmmk="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.xz",
+      "hash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8="
     },
     "nucleus": {
       "type": "Git",
@@ -279,9 +279,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "95b1455b6bbfb13768270a721218f8350d43cba0",
-      "url": "https://github.com/camunda/skills/archive/95b1455b6bbfb13768270a721218f8350d43cba0.tar.gz",
-      "hash": "sha256-35I5foaHZl5wuqzrh32aHzXV0Afp7FY8x1dwSSqQkBY="
+      "revision": "4bd42fd54ee93a139635430f95c6830e49f82f3b",
+      "url": "https://github.com/camunda/skills/archive/4bd42fd54ee93a139635430f95c6830e49f82f3b.tar.gz",
+      "hash": "sha256-/I7Km/lSIfkJxMkri/zlZAniF2EL5O7D+H6qYNfL2YU="
     },
     "vetinari": {
       "type": "Git",

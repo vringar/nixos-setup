@@ -87,6 +87,16 @@ in {
     };
   };
 
+  # The default tesseract bundles every language's traineddata (~1 GiB). Match
+  # PAPERLESS_OCR_LANGUAGE instead.
+  services.tika.package = pkgs.tika.override {
+    tesseract = pkgs.tesseract.override {enableLanguages = ["eng" "deu"];};
+  };
+
+  # Share the LibreOffice the desktop already installs (home-manager/libreoffice.nix)
+  # instead of building and storing a second 1.5 GiB copy for gotenberg.
+  services.gotenberg.libreoffice.package = pkgs.libreoffice-qt-unwrapped;
+
   # enp4s0 is the LAN NIC. Machines on the house WLAN reach sz1 through it;
   # wg-sect and tailscale0 deliberately do not appear here.
   networking.firewall.interfaces."enp4s0".allowedTCPPorts = [

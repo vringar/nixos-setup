@@ -1,18 +1,18 @@
 {pkgs}:
 pkgs.buildNpmPackage {
   pname = "c8ctl";
-  version = "4.8.0-alpha.60";
+  version = "4.8.0-alpha.75";
 
   src = pkgs.fetchurl {
-    url = "https://registry.npmjs.org/@camunda8/cli/-/cli-4.8.0-alpha.60.tgz";
-    hash = "sha256-Y8VAot1plr6WssXKhHQQYgwOEiDkoUpZSqhdERAxCsw=";
+    url = "https://registry.npmjs.org/@camunda8/cli/-/cli-4.8.0-alpha.75.tgz";
+    hash = "sha256-bFEvPXP9QPI2nMXL/tibaxDGFyVyUwIKmpo4uSpOoSQ=";
   };
   sourceRoot = "package";
 
   nodejs = pkgs.nodejs_22;
   nativeBuildInputs = [pkgs.python3];
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-CDEY4KfD96JCu8RXDXyWpqv7llIfutLj5Wfmzax97wQ=";
+  npmDepsHash = "sha256-lYphe54hRIDNbxocNmUJGEc87sZ2hUsfpbF3LAm9O0w=";
   dontNpmBuild = true;
 
   postPatch = ''
