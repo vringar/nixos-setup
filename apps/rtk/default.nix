@@ -8,7 +8,7 @@ pkgs.rustPlatform.buildRustPackage {
 
   src = sources.rtk;
 
-  cargoHash = "sha256-rom7Axo1S0J8mqddO3K5qZdzlyBFKTVmkzXeZzLA1qU=";
+  cargoHash = "sha256-j2dmb7a7Yf7jhOn3X1ehHT++jmV4MQTvUCU402AC4z0=";
 
   nativeBuildInputs = [pkgs.pkg-config];
   buildInputs = [pkgs.sqlite];
@@ -44,5 +44,10 @@ pkgs.rustPlatform.buildRustPackage {
     # nothing (the tests refuse to compare empty traces).
     "--skip=a_rewrite_runs_the_same_programs"
     "--skip=the_oracle_objects_to_a_rewrite_that_changes_what_runs"
+    # chmod 5755 (setuid/setgid) is refused inside the Nix build sandbox.
+    "--skip=test_atomic_write_drops_special_mode_bits"
+    # Asserts on the plain title text, but the title comes out ANSI-colored in
+    # the build environment, so the reset code lands before the newline.
+    "--skip=test_render_failures_unscoped_labels_are_distinct"
   ];
 }

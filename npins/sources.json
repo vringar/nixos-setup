@@ -24,9 +24,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "7f9869fdda2522dd6d32b59ac30398da7c8b6e87",
+      "revision": "1cb94f0ec1ddbfb1110d5a326d8975d88f4420a2",
       "url": null,
-      "hash": "sha256-loJiCiVIc1gLKIExA+EQIq6vZMXdWGgoI9Ds/HHIpDU="
+      "hash": "sha256-yGTzWSOPDgS8vYqc/av9rsJG+mOb2tuYFirewnfJ1Qk="
     },
     "bpmn-auto-layout": {
       "type": "GitRelease",
@@ -148,9 +148,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
-      "url": "https://github.com/nix-community/home-manager/archive/e2161c597c8ffcb518c28dd47bbd16db28a7cc9c.tar.gz",
-      "hash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU="
+      "revision": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+      "url": "https://github.com/nix-community/home-manager/archive/e101d9a9c6366e12006d2e540d8491b6396fe568.tar.gz",
+      "hash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY="
     },
     "htmx": {
       "type": "GitRelease",
@@ -168,20 +168,6 @@
       "url": "https://api.github.com/repos/bigskysoftware/htmx/tarball/refs/tags/v4.0.2",
       "hash": "sha256-QGpGYoEk+bxflA3i3URrYrklw3qhvtlltO4HvE1czno="
     },
-    "lix-module": {
-      "type": "Git",
-      "repository": {
-        "type": "Forgejo",
-        "server": "https://git.lix.systems/",
-        "owner": "lix-project",
-        "repo": "nixos-module"
-      },
-      "branch": "main",
-      "submodules": false,
-      "revision": "9311ca94aac0ff3378ab4eea887284d11de94158",
-      "url": "https://git.lix.systems/lix-project/nixos-module/archive/9311ca94aac0ff3378ab4eea887284d11de94158.tar.gz",
-      "hash": "sha256-7KBL8PF28zweSpAAb62Dxo1oznqGUiXLu4807aAFw4s="
-    },
     "lix-src": {
       "type": "Git",
       "repository": {
@@ -192,9 +178,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "cf93e375c154b1a6d51954401d2a320a34cbabfd",
-      "url": "https://git.lix.systems/lix-project/lix/archive/cf93e375c154b1a6d51954401d2a320a34cbabfd.tar.gz",
-      "hash": "sha256-Zuq/BCMLrHsOMUYUYaP+qeOjtUCIkRmhp92qm49U8Ww="
+      "revision": "0619b904277d395ed5a643422ec66b12651c6534",
+      "url": "https://git.lix.systems/lix-project/lix/archive/0619b904277d395ed5a643422ec66b12651c6534.tar.gz",
+      "hash": "sha256-dxSmP/itSdVRUzSirz9BQF0M+cms0oGzmo62oohr4RI="
     },
     "mcp": {
       "type": "Git",
@@ -225,8 +211,8 @@
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.xz",
-      "hash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.xz",
+      "hash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds="
     },
     "nucleus": {
       "type": "Git",
@@ -265,10 +251,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v1.3.0",
-      "revision": "b3693b49c56ce2bf8d6529600a8a586345a6f226",
-      "url": "https://api.github.com/repos/rtk-ai/rtk/tarball/refs/tags/v1.3.0",
-      "hash": "sha256-xLHs8+kw9hSGbenKBryCSpkLsYB5LseqBpLV/XCyAd0="
+      "version": "v1.4.0",
+      "revision": "53db0fe8254ac6589b4c7f8ff8e4d00b880a3a56",
+      "url": "https://api.github.com/repos/rtk-ai/rtk/tarball/refs/tags/v1.4.0",
+      "hash": "sha256-4YEhT+ATTsIAxdHz6RWZL+KvAVxETXJEjMa5MNLJ1NM="
     },
     "skills": {
       "type": "Git",
