@@ -53,10 +53,7 @@ in {
   }: let
   in {
     imports = [
-      (import "${sources.lix-module}/module.nix" {
-        lix = sources.lix-src;
-        versionSuffix = sources.lix-src.revision;
-      })
+      (import sources.lix-src).nixosModules.default
       ./hardware/sz1.nix
       ./modules/bluetooth.nix
       ./modules/github-runner.nix
@@ -215,10 +212,7 @@ in {
 
   sz3 = {pkgs, ...}: {
     imports = [
-      (import "${sources.lix-module}/module.nix" {
-        lix = sources.lix-src;
-        versionSuffix = sources.lix-src.revision;
-      })
+      (import sources.lix-src).nixosModules.default
       ./hardware/sz3.nix
       ./modules/bluetooth.nix
       ./modules/github-runner.nix
@@ -251,10 +245,7 @@ in {
   # builds the closure and colmena pushes it, hence no allowLocalDeployment.
   sz2 = {...}: {
     imports = [
-      (import "${sources.lix-module}/module.nix" {
-        lix = sources.lix-src;
-        versionSuffix = sources.lix-src.revision;
-      })
+      (import sources.lix-src).nixosModules.default
       ./hardware/sz2.nix
       ./modules/bluetooth.nix
       ./modules/github-runner.nix
