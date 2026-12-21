@@ -1,8 +1,6 @@
 {pkgs, ...}: let
   sources = import ../npins;
 in {
-  imports = [./overlays.nix];
-
   # Enable networking
   networking.networkmanager.enable = true;
 

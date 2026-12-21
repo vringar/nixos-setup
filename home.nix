@@ -26,10 +26,6 @@ in {
   nixpkgs.overlays = [
     (final: prev: {
       nixgl = import sources.nixGL {pkgs = final;};
-      # The RDP client fails to build in the pinned nixpkgs (cgo rejects
-      # `-l:librdp_client.a`) and is only needed for desktop access; tsh does
-      # not use it. Remove once nixpkgs builds it again.
-      teleport_18 = prev.teleport_18.override {withRdpClient = false;};
       pre-commit = prev.pre-commit.overrideAttrs (old: {
         patches = (old.patches or []) ++ [./apps/pre-commit/meta-hooks-pythonpath.patch];
       });
