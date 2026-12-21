@@ -12,5 +12,8 @@ mkdir -p "$log_dir"
 echo "==> Build logs: $log_dir"
 
 scripts/update-pins.py --capture-logs "$log_dir"
-apps/c8ctl/update.sh
+# c8ctl publishes alpha-only tags, so the default "stable" lookup finds nothing.
+nixpkgs=$(nix eval --raw --impure --expr "(import ./npins).nixpkgs")
+nix shell --impure --expr "(import $nixpkgs {}).nix-update" -c \
+  nix-update -f packages.nix c8ctl --version=unstable --version-regex '^v(.*)$'
 apps/claude-code/update.sh

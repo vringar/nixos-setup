@@ -1,41 +1,34 @@
 {pkgs}:
-pkgs.buildNpmPackage {
+pkgs.buildNpmPackage (finalAttrs: {
   pname = "c8ctl";
-  version = "4.8.0-alpha.107";
+  version = "4.8.0-alpha.149";
 
-  src = pkgs.fetchurl {
-    url = "https://registry.npmjs.org/@camunda8/cli/-/cli-4.8.0-alpha.107.tgz";
-    hash = "sha256-qGT7EeNTtN349KGdPyB9QBinbiToL3x15dzReuuL2To=";
+  src = pkgs.fetchFromGitHub {
+    owner = "camunda";
+    repo = "c8ctl";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-G6tRxoo6WIiP/I3LMOhx25jyYCY72OX4/5fzbjhhyA8=";
   };
-  sourceRoot = "package";
 
   nodejs = pkgs.nodejs_22;
-  nativeBuildInputs = [pkgs.python3];
+  npmDepsHash = "sha256-+Kk0uuhUY5EMF6ldmNuokxo8Yo9K90D7ekWNOi2aTMk=";
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-HTC6sqCKJGfQctk/7uMNyGhWWdZ3Ihl+ojrrvLSX7Fg=";
-  dontNpmBuild = true;
+  npmFlags = ["--ignore-scripts"];
+  npmBuildScript = "build:dist";
 
+  # package.json carries a placeholder; semantic-release injects the real one.
   postPatch = ''
-    cp ${./package-lock.json} package-lock.json
-    ${pkgs.python3}/bin/python3 <<'PY'
-    import json
-    from pathlib import Path
-
-    package_json = Path("package.json")
-    data = json.loads(package_json.read_text())
-    data.pop("devDependencies", None)
-    # `npm pack` (run by npmInstallHook) triggers `prepare`, a dev git-hooks
-    # installer whose script the published tarball does not ship.
-    data.get("scripts", {}).pop("prepare", None)
-    package_json.write_text(json.dumps(data, indent=2) + "\n")
-    PY
+    substituteInPlace package.json \
+      --replace-fail '0.0.0-semantically-released' '${finalAttrs.version}'
   '';
+  # Workspace symlinks in node_modules point at default-plugins/, which the
+  # npm "files" allowlist leaves out of the installed package.
+  postInstall = "cp -r default-plugins $out/lib/node_modules/@camunda8/cli/";
 
   meta = {
     description = "Camunda 8 CLI";
     homepage = "https://github.com/camunda/c8ctl";
-    downloadPage = "https://www.npmjs.com/package/@camunda8/cli";
     license = pkgs.lib.licenses.mit;
     mainProgram = "c8ctl";
   };
-}
+})
