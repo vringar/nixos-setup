@@ -6,6 +6,7 @@
 }: let
   sources = import ./npins;
   c8ctl = import ./apps/c8ctl {inherit pkgs;};
+  salesforce-cli = import ./apps/salesforce-cli {inherit pkgs;};
   username = builtins.getEnv "USER";
 in {
   assertions = [
@@ -55,6 +56,7 @@ in {
 
   home.packages = [
     c8ctl
+    salesforce-cli
     pkgs.auth0-cli
     pkgs.awscli2
     pkgs.cloudfoundry-cli
