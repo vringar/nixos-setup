@@ -14,6 +14,7 @@
   # to "enu1u1u1" if it ends up on a cable.
   lan = "wlan0";
   thread = "wpan0";
+  # Only for the firewall: Home Assistant keeps its own copy, set in its UI.
   haPort = 8123;
   house = {
     allowedTCPPorts = [haPort];
@@ -42,7 +43,6 @@ in {
         time_zone = "Europe/Berlin";
         unit_system = "metric";
       };
-      http.server_port = haPort;
       frontend = {};
       config = {};
       history = {};
