@@ -17,6 +17,16 @@
   thread = "wpan0";
   # Only for the firewall: Home Assistant keeps its own copy, set in its UI.
   haPort = 8123;
+  # Brightness in percent once the sun has set, see python_scripts/follow_sun.py.
+  # The lamps are groups, made in the UI.
+  nightLevels = {
+    "light.living_room_lamps" = 40;
+    "light.hallway_lamps" = 60;
+  };
+  followSun = data: {
+    action = "python_script.follow_sun";
+    data = {night_levels = nightLevels;} // data;
+  };
   house = {
     allowedTCPPorts = [haPort];
     allowedUDPPorts = [
@@ -53,6 +63,7 @@ in {
       history = {};
       logbook = {};
       mobile_app = {};
+      python_script = {};
       sun = {};
       zeroconf = {};
       # SD-card wear: batch writes and keep little history.
@@ -60,6 +71,31 @@ in {
         commit_interval = 60;
         purge_keep_days = 7;
       };
+      "automation sun" = [
+        {
+          id = "lamps_fade_with_the_sun";
+          alias = "Lamps fade with the sun";
+          triggers = {
+            trigger = "state";
+            entity_id = "sun.sun";
+            attribute = "elevation";
+          };
+          actions = followSun {sun_before = "{{ trigger.from_state.attributes.elevation }}";};
+        }
+        {
+          id = "lamps_start_at_the_suns_level";
+          alias = "Lamps start at the sun's level";
+          # Both lamps can be switched on at once.
+          mode = "parallel";
+          triggers = {
+            trigger = "state";
+            entity_id = lib.attrNames nightLevels;
+            from = ["off" "unavailable" "unknown"];
+            to = "on";
+          };
+          actions = followSun {switched_on = "{{ trigger.entity_id }}";};
+        }
+      ];
       # Files the web editor writes to.
       automation = "!include automations.yaml";
       scene = "!include scenes.yaml";
@@ -68,7 +104,8 @@ in {
   };
   systemd.tmpfiles.rules =
     map (f: "f /var/lib/hass/${f}.yaml 0644 hass hass -")
-    ["automations" "scenes" "scripts"];
+    ["automations" "scenes" "scripts"]
+    ++ ["L+ /var/lib/hass/python_scripts - - - - ${./python_scripts}"];
 
   services.matterjs-server = {
     enable = true;
