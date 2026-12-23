@@ -219,7 +219,6 @@ in {
           smtpserver = "smtp.migadu.com";
           smtpuser = "git@zabka.it";
           smtpencryption = "ssl";
-          smptserverport = 465;
         };
         init.defaultBranch = "main";
         pull.ff = "only";
