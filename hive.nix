@@ -221,7 +221,6 @@ in {
       (import sources.lix-src).nixosModules.default
       ./hardware/sz3.nix
       ./modules/bluetooth.nix
-      ./modules/github-runner.nix
       ./modules/desktop.nix
       ./modules/wg-sect.nix
     ];
@@ -254,7 +253,6 @@ in {
       (import sources.lix-src).nixosModules.default
       ./hardware/sz2.nix
       ./modules/bluetooth.nix
-      ./modules/github-runner.nix
       ./modules/desktop.nix
     ];
 
