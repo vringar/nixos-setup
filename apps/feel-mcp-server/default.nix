@@ -34,6 +34,11 @@ in
       wheel
     ];
 
+    # Upstream pins mcp==2.4.0 exactly and nixpkgs ships 2.3.0. Only the pin is
+    # relaxed (a minor-version skew); the smoke test below exercises the real
+    # mcp API. Drop once nixpkgs reaches 2.4.
+    pythonRelaxDeps = ["mcp"];
+
     dependencies = with python3Packages; [
       mcp
       httpx
