@@ -117,7 +117,7 @@
   # would need a chown to a UID that only exists at runtime. Mounting a child of
   # zpool/llm here keeps the state inside the 200G quota (ZFS quotas bound a
   # dataset and its descendants) without fighting the dynamic UID.
-  # Dataset is created manually — see scripts/deploy-llm-phase2.sh.
+  # Dataset is created manually — see docs/local-llm-service.md, phase 2.
   fileSystems."/var/lib/private/open-webui" = {
     device = "zpool/llm/open-webui";
     fsType = "zfs";

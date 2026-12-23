@@ -339,8 +339,9 @@ is worth clearing before phase 4 draws conclusions from retrieval quality.
    `stateDir` under `/var/lib/llm` would need a chown to a runtime-allocated
    UID; a child dataset keeps it inside the 200 G quota instead (ZFS quotas
    bound descendants). Self-registration is disabled permanently: the admin
-   panel creates users, so signup is never needed. See
-   `scripts/deploy-llm-phase2.sh`.
+   panel creates users, so signup is never needed.
+   The dataset was created by hand:
+   `sudo zfs create -o mountpoint=/var/lib/private/open-webui zpool/llm/open-webui`.
 2.5. **Edge**: Caddy + status service on t20 (colmena remote deploy),
    FritzBox 443 forward + DynDNS update for `*.home.zabka.it`, rate limits,
    then the PWA smoke test from a phone on mobile data.
