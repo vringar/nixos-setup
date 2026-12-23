@@ -10,9 +10,18 @@
 # itself on Home Assistant OS, so it is done by hand with
 # universal-silabs-flasher (--profile zbt2).
 {lib, ...}: let
-  lan = "enu1u1u1";
+  # The link the Pi actually uses: Matter and Thread bind to exactly one. Switch
+  # to "enu1u1u1" if it ends up on a cable.
+  lan = "wlan0";
   thread = "wpan0";
   haPort = 8123;
+  house = {
+    allowedTCPPorts = [haPort];
+    allowedUDPPorts = [
+      4002 # Govee devices answer discovery and status queries here
+      5353 # mDNS, for Matter and Thread discovery
+    ];
+  };
 in {
   services.home-assistant = {
     enable = true;
@@ -60,6 +69,15 @@ in {
     enable = true;
     extraArgs = ["--primary-interface=${lan}"];
   };
+  # It exits if the interface has no IPv6 address yet, which Wi-Fi can still
+  # lack once network-online.target is reached, and upstream never retries.
+  systemd.services.matterjs-server = {
+    startLimitIntervalSec = 0;
+    serviceConfig = {
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+  };
 
   services.openthread-border-router = {
     enable = true;
@@ -88,13 +106,8 @@ in {
   networking.networkmanager.unmanaged = ["interface-name:${thread}"];
 
   networking.firewall.interfaces = {
-    ${lan} = {
-      allowedTCPPorts = [haPort];
-      allowedUDPPorts = [
-        4002 # Govee devices answer discovery and status queries here
-        5353 # mDNS, for Matter and Thread discovery
-      ];
-    };
+    enu1u1u1 = house;
+    wlan0 = house;
     tailscale0.allowedTCPPorts = [haPort];
     # Bulbs report state changes on their own schedule, which can outlast the
     # connection-tracking entry that would otherwise let the packets in.

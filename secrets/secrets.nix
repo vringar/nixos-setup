@@ -13,6 +13,9 @@ in {
   # INWX DNS API credentials for Caddy's DNS-01 wildcard issuance.
   # Contents (environment file): INWX_USER=... / INWX_PASSWORD=...
   "inwx.age".publicKeys = [vringar home];
+  # House Wi-Fi, substituted into NetworkManager's profile at boot.
+  # Contents (environment file): WIFI_SSID='...' / WIFI_PSK='...'
+  "wifi.age".publicKeys = [vringar home];
   # Open WebUI API key for the corpus reconciler, which runs at boot before
   # /home is available — hence the host key rather than a user key. Create the
   # key in the UI under Settings → Account → API keys.

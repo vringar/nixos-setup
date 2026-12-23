@@ -163,7 +163,11 @@ in {
     system.stateVersion = "25.05";
   };
 
-  home = {lib, ...}: {
+  home = {
+    lib,
+    config,
+    ...
+  }: {
     imports = [
       ./hardware/pi.nix
       ./home/caddy.nix
@@ -189,6 +193,30 @@ in {
       };
     };
 
+    # For when there is no cable; with one plugged in, NetworkManager's default
+    # route metrics prefer it.
+    age.secrets.wifi.file = ./secrets/wifi.age;
+    networking.networkmanager.ensureProfiles.environmentFiles = [config.age.secrets.wifi.path];
+    networking.networkmanager.ensureProfiles.profiles.wifi = {
+      connection = {
+        id = "wifi";
+        uuid = "7f0c5c5e-3f0b-4d0e-9b52-6a4f4c1f2d11";
+        type = "wifi";
+      };
+      wifi = {
+        mode = "infrastructure";
+        ssid = "$WIFI_SSID";
+        # Power saving drops the multicast that Matter discovery depends on.
+        powersave = 2;
+      };
+      wifi-security = {
+        key-mgmt = "wpa-psk";
+        psk = "$WIFI_PSK";
+      };
+      ipv4.method = "auto";
+      ipv6.method = "auto";
+    };
+
     boot.kernel.sysctl = {
       "net.ipv4.ip_forward" = 1;
       # mkDefault: the Thread border router sets this one too.
@@ -212,9 +240,7 @@ in {
     nix.settings.extra-substituters = ["http://sz1.fritz.box:5000"];
 
     deployment.tags = ["personal"];
-    # The router still knows this machine by its previous hostname. Switch to
-    # home.fritz.box once the renamed system is running and that name resolves.
-    deployment.targetHost = "t20.fritz.box";
+    deployment.targetHost = "home.fritz.box";
     deployment.targetUser = "vringar";
 
     system.stateVersion = "25.05";
