@@ -37,6 +37,9 @@ EXPORTED_ARCHIVE = "__exported_archive_name__"
 # are regenerable and have none, so they are only checked for existence.
 CHECKSUMMED = [(EXPORTED_FILE, "checksum"), (EXPORTED_ARCHIVE, "archive_checksum")]
 
+# Written by the exporter itself and never listed in the manifest.
+EXPORTER_FILES = {"manifest.json", "metadata.json"}
+
 
 def sha256(path):
     digest = hashlib.sha256()
@@ -99,8 +102,9 @@ def check_documents(root, records, verify_checksums):
 def find_orphans(root, referenced):
     """Files present but unreferenced - the fingerprint of a partial delete."""
     orphans = []
+    expected = referenced | {root / name for name in EXPORTER_FILES}
     for path in root.rglob("*"):
-        if path.is_file() and path.name != "manifest.json" and path not in referenced:
+        if path.is_file() and path not in expected:
             orphans.append(path.relative_to(root))
     return orphans
 
