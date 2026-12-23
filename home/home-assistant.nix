@@ -4,7 +4,8 @@
 # Assistant drives both. The Govee H6641 is controlled over the LAN and needs
 # "LAN Control" switched on in the Govee app.
 #
-# Reachable from the LAN and the tailnet only; deliberately not behind Caddy.
+# Public at assistant.home.zabka.it through Caddy (./caddy.nix), so its login is
+# exposed to the internet. Port 8123 itself is open to the LAN and tailnet only.
 #
 # The ZBT-2 must carry OpenThread RCP firmware. Home Assistant only flashes that
 # itself on Home Assistant OS, so it is done by hand with

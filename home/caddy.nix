@@ -1,7 +1,8 @@
 # Public HTTPS edge for the family LLM service (docs/local-llm-service.md,
 # phase 2.5). Only home:443 faces the internet; it terminates TLS and proxies to
-# Open WebUI on sz1, which stays LAN-bound. The certificate is a DNS-01
-# *wildcard* so `chat` never appears in Certificate Transparency logs (D9) —
+# Open WebUI on sz1, which stays LAN-bound, and to Home Assistant on this host.
+# The certificate is a DNS-01 *wildcard* so `chat` never appears in Certificate
+# Transparency logs (D9) —
 # that needs the INWX solver, since stock Caddy speaks only HTTP-01 and HTTP-01
 # cannot issue a wildcard at all.
 {
@@ -53,17 +54,31 @@ in {
         reverse_proxy http://sz1.fritz.box:8080
       }
 
+      # Home Assistant on this host. It answers 400 to proxied requests unless
+      # 127.0.0.1 is a trusted proxy, which is set in its UI (System > Network).
+      @assistant host assistant.home.zabka.it
+      handle @assistant {
+        reverse_proxy http://127.0.0.1:8123
+      }
+
       # Unknown *.home.zabka.it names: don't reveal what exists.
       handle {
         respond "" 404
       }
 
       # sz1 unreachable (D14): serve the diagnosis page rendered by
-      # edge-status.timer instead of a bare 502.
+      # edge-status.timer instead of a bare 502. Chat only, since that page
+      # says nothing about the other services.
       handle_errors {
-        root * /run/edge-status
-        rewrite * /status.html
-        file_server
+        @chatDown host chat.home.zabka.it
+        handle @chatDown {
+          root * /run/edge-status
+          rewrite * /status.html
+          file_server
+        }
+        handle {
+          respond "{err.status_code} {err.status_text}" {err.status_code}
+        }
       }
     '';
 
