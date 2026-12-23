@@ -9,6 +9,7 @@
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
+      UMask = "0077"; # the decrypted config holds the private key
       ExecStartPre = "${pkgs.age}/bin/age -d -i /home/vringar/.ssh/github_key -o /run/wg-sect.conf ${../secrets/wg-sect.age}";
       ExecStart = "${pkgs.wireguard-tools}/bin/wg-quick up /run/wg-sect.conf";
       ExecStop = "${pkgs.wireguard-tools}/bin/wg-quick down /run/wg-sect.conf";
