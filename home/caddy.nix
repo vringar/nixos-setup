@@ -34,7 +34,7 @@ in {
     enable = true;
     package = pkgs.caddy.withPlugins {
       plugins = ["github.com/caddy-dns/inwx@v0.4.1"];
-      hash = "sha256-Ab35J8DwIFbV41Zzb7grs/oFSTMmUL/WH+IMqM586cQ=";
+      hash = "sha256-IhJSWRxfdRLNFPkSdr/GmeYU3B/jUyKLCIU5jwSmNzk=";
     };
 
     # ONE site block for the whole wildcard, services dispatched by host
