@@ -43,6 +43,10 @@ in {
         name = "Home";
         time_zone = "Europe/Berlin";
         unit_system = "metric";
+        external_url = "https://assistant.home.zabka.it";
+        # Direct, because the public name makes devices at home look like the
+        # router's public address.
+        internal_url = "http://home.fritz.box:${toString haPort}";
       };
       frontend = {};
       config = {};
