@@ -65,7 +65,7 @@ in {
       # The escape hatch. Paperless is a nice front-end, but the archive has to
       # outlive it, so the media tree is laid out to be navigable by a human
       # with a file browser and no database.
-      PAPERLESS_FILENAME_FORMAT = "{created_year}/{correspondent}/{created}_{title}";
+      PAPERLESS_FILENAME_FORMAT = "{{ created_year }}/{{ correspondent }}/{{ created }}_{{ title }}";
 
       PAPERLESS_CONSUMER_RECURSIVE = true;
       PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS = true;
