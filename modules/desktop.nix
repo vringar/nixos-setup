@@ -65,5 +65,9 @@
   environment.systemPackages = with pkgs; [
     wl-clipboard
     nextcloud-client
+    # Not user packages: polkit only reads the policies they ship from the
+    # system profile, and KeePassXC's Quick Unlock fails without its own.
+    keepassxc
+    signal-desktop
   ];
 }
