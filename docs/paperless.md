@@ -73,6 +73,8 @@ its own timer, so a failed export cannot overwrite a good mirror. It also
 refuses to run if `manifest.json` is missing — `rsync --delete` from an empty
 directory would otherwise erase the backup.
 
+An export missed because sz1 was off at 01:30 runs after the next boot.
+
 The target is inside `My_Passport/`, not at the share root: the root is the
 FritzBox's own internal flash and the USB SSD is mounted under its volume label
 within the share. The unit refuses to run when that directory is absent rather

@@ -102,6 +102,20 @@ in {
   # thing standing between a bad bulk import and a permanently mangled archive.
   services.zfs.autoSnapshot.enable = true;
 
+  # sz1 is often off at 01:30. Catch up at the next boot instead of skipping the
+  # night, but only once Paperless is up: the exporter conflicts with these
+  # services, so firing earlier would cancel their startup and any pending
+  # database migration with it.
+  systemd.timers.paperless-exporter = {
+    after = [
+      "paperless-consumer.service"
+      "paperless-scheduler.service"
+      "paperless-task-queue.service"
+      "paperless-web.service"
+    ];
+    timerConfig.Persistent = true;
+  };
+
   # Appended, not assigned: the module's own OnSuccess list restarts the
   # paperless services the exporter shut down, and unitOption merges list-valued
   # definitions by concatenation. Overwriting it would leave Paperless down
@@ -117,6 +131,9 @@ in {
     # OnSuccess, so a failed or partial export can never overwrite a good
     # mirror. Runs as root, which is what the mount's uid=0 expects.
     unitConfig.RequiresMountsFor = [smbMount];
+    # A catch-up export can finish before the network is up.
+    after = ["network-online.target"];
+    wants = ["network-online.target"];
     serviceConfig.Type = "oneshot";
 
     enableStrictShellChecks = true;
