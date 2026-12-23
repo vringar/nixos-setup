@@ -17,15 +17,22 @@
   thread = "wpan0";
   # Only for the firewall: Home Assistant keeps its own copy, set in its UI.
   haPort = 8123;
-  # Brightness in percent once the sun has set, see python_scripts/follow_sun.py.
-  # The lamps are groups, made in the UI.
-  nightLevels = {
-    "light.living_room_lamps" = 40;
-    "light.hallway_lamps" = 60;
+  # Lamps that dim with the sun, see python_scripts/follow_sun.py, and the slider
+  # that holds each one's level after sunset. The lamps are groups, made in the UI.
+  sunLamps = {
+    "light.living_room_lamps" = "input_number.living_room_night_level";
+    "light.hallway_lamps" = "input_number.hallway_night_level";
   };
   followSun = data: {
     action = "python_script.follow_sun";
-    data = {night_levels = nightLevels;} // data;
+    data = {lamps = sunLamps;} // data;
+  };
+  nightLevel = room: {
+    name = "${room} night level";
+    icon = "mdi:brightness-4";
+    min = 5;
+    max = 100;
+    unit_of_measurement = "%";
   };
   house = {
     allowedTCPPorts = [haPort];
@@ -71,6 +78,11 @@ in {
         commit_interval = 60;
         purge_keep_days = 7;
       };
+      # No `initial`: that would undo the user's setting on every restart.
+      input_number = {
+        living_room_night_level = nightLevel "Living room";
+        hallway_night_level = nightLevel "Hallway";
+      };
       "automation sun" = [
         {
           id = "lamps_fade_with_the_sun";
@@ -89,11 +101,31 @@ in {
           mode = "parallel";
           triggers = {
             trigger = "state";
-            entity_id = lib.attrNames nightLevels;
+            entity_id = lib.attrNames sunLamps;
             from = ["off" "unavailable" "unknown"];
             to = "on";
           };
           actions = followSun {switched_on = "{{ trigger.entity_id }}";};
+        }
+        {
+          id = "lamps_follow_their_night_level";
+          alias = "Lamps follow their night level";
+          # One move at a time, each waiting for the lamp to arrive: one still on
+          # its way looks like it was set by hand.
+          mode = "queued";
+          triggers = {
+            trigger = "state";
+            entity_id = lib.attrValues sunLamps;
+            not_from = ["unavailable" "unknown"];
+            not_to = ["unavailable" "unknown"];
+          };
+          actions = [
+            (followSun {
+              slider_moved = "{{ trigger.entity_id }}";
+              slider_before = "{{ trigger.from_state.state | float }}";
+            })
+            {delay.seconds = 3;}
+          ];
         }
       ];
       # Files the web editor writes to.

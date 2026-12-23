@@ -1,0 +1,6 @@
+follow_sun:
+  name: Lamps follow the sun
+  description: >-
+    Sets the lamps to 100 % by day and to their night level after sunset, fading
+    in between. Started by the "Lamps ..." automations; the source is
+    home/python_scripts/follow_sun.py in the nixos-setup repository.
