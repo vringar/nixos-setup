@@ -25,7 +25,7 @@ in
 
     services.tailscale.enable = true;
 
-    # Same cache and key as t20's block in hive.nix. nix-serve is only open on
+    # Same cache and key as home's block in hive.nix. nix-serve is only open on
     # sz1's LAN NIC, so this helps at home and is a harmless miss elsewhere.
     nix.settings = {
       extra-substituters = ["http://sz1.fritz.box:5000"];

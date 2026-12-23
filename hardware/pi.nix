@@ -1,7 +1,7 @@
 {lib, ...}: {
   nixpkgs.hostPlatform = "aarch64-linux";
 
-  networking.hostName = "t20";
+  networking.hostName = "home";
 
   boot.loader.grub.enable = false;
   boot.loader.generic-extlinux-compatible.enable = true;

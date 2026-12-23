@@ -1,0 +1,110 @@
+# Home Assistant for the house lights. The IKEA KAJPLATS bulbs speak Matter over
+# Thread, so three services cooperate: otbr-agent bridges the Thread mesh to the
+# LAN through a Connect ZBT-2, matterjs-server is the Matter controller, and Home
+# Assistant drives both. The Govee H6641 is controlled over the LAN and needs
+# "LAN Control" switched on in the Govee app.
+#
+# Reachable from the LAN and the tailnet only; deliberately not behind Caddy.
+#
+# The ZBT-2 must carry OpenThread RCP firmware. Home Assistant only flashes that
+# itself on Home Assistant OS, so it is done by hand with
+# universal-silabs-flasher (--profile zbt2).
+{lib, ...}: let
+  lan = "enu1u1u1";
+  thread = "wpan0";
+  haPort = 8123;
+in {
+  services.home-assistant = {
+    enable = true;
+    # homeassistant_connect_zbt2 is left out on purpose: outside Home Assistant
+    # OS it can only offer to flash the stick back to Zigbee.
+    extraComponents = [
+      "govee_light_local"
+      "matter"
+      "met"
+      "otbr"
+      "thread"
+    ];
+    # Picked by hand instead of default_config, which loads far more than a
+    # 1 GB Pi has room for.
+    config = {
+      homeassistant = {
+        name = "Home";
+        time_zone = "Europe/Berlin";
+        unit_system = "metric";
+      };
+      http.server_port = haPort;
+      frontend = {};
+      config = {};
+      history = {};
+      logbook = {};
+      mobile_app = {};
+      sun = {};
+      zeroconf = {};
+      # SD-card wear: batch writes and keep little history.
+      recorder = {
+        commit_interval = 60;
+        purge_keep_days = 7;
+      };
+      # Files the web editor writes to.
+      automation = "!include automations.yaml";
+      scene = "!include scenes.yaml";
+      script = "!include scripts.yaml";
+    };
+  };
+  systemd.tmpfiles.rules =
+    map (f: "f /var/lib/hass/${f}.yaml 0644 hass hass -")
+    ["automations" "scenes" "scripts"];
+
+  services.matterjs-server = {
+    enable = true;
+    extraArgs = ["--primary-interface=${lan}"];
+  };
+
+  services.openthread-border-router = {
+    enable = true;
+    backboneInterfaces = [lan];
+    interfaceName = thread;
+    radio = {
+      device = "/dev/zbt2";
+      baudRate = 460800;
+      flowControl = true;
+    };
+  };
+
+  # The kernel's cdc_acm drives the stick; this only gives it a stable name.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="tty", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="831a|4001", ATTRS{product}=="*ZBT-2*", SYMLINK+="zbt2", TAG+="systemd"
+  '';
+
+  # Follow the stick, so an unplugged one means a stopped unit rather than a
+  # failed deploy and a restart loop.
+  systemd.services.otbr-agent = {
+    wantedBy = lib.mkForce ["dev-zbt2.device"];
+    bindsTo = ["dev-zbt2.device"];
+    after = ["dev-zbt2.device"];
+  };
+
+  networking.networkmanager.unmanaged = ["interface-name:${thread}"];
+
+  networking.firewall.interfaces = {
+    ${lan} = {
+      allowedTCPPorts = [haPort];
+      allowedUDPPorts = [
+        4002 # Govee devices answer discovery and status queries here
+        5353 # mDNS, for Matter and Thread discovery
+      ];
+    };
+    tailscale0.allowedTCPPorts = [haPort];
+    # Bulbs report state changes on their own schedule, which can outlast the
+    # connection-tracking entry that would otherwise let the packets in.
+    ${thread}.allowedUDPPortRanges = [
+      {
+        from = 1024;
+        to = 65535;
+      }
+    ];
+  };
+
+  zramSwap.enable = true;
+}

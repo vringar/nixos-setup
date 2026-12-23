@@ -137,7 +137,7 @@ in {
 
       hostname = lib.mkOption {
         type = lib.types.str;
-        description = "Tailscale MagicDNS FQDN (e.g. t20.example.ts.net). Used for cert provisioning and the -ip server flag.";
+        description = "Tailscale MagicDNS FQDN (e.g. home.example.ts.net). Used for cert provisioning and the -ip server flag.";
       };
     };
   };

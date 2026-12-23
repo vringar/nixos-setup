@@ -5,7 +5,7 @@ let
   # systemd has no readiness probe: a unit counts as started the moment its
   # process forks, so a server that accepts connections and then answers
   # nothing looks perfectly healthy — which is how a nix-serve whose workers
-  # all aborted stayed "active (running)" while t20 timed out against it.
+  # all aborted stayed "active (running)" while home timed out against it.
   # ExecStartPost failing marks the unit failed, so `colmena apply` reports a
   # service that came up but does not serve, instead of leaving it for the
   # first user to discover. Liveness only: it says the endpoint answers, not
@@ -100,10 +100,10 @@ in {
       })
     ];
 
-    # Serve sz1's store as a binary cache so t20 can *substitute* its aarch64
+    # Serve sz1's store as a binary cache so home can *substitute* its aarch64
     # closure instead of depending on colmena pushing every path. Reuses the
-    # signing key sz1 already has and the public key t20 already trusts (see
-    # scripts/sign-for-t20.sh), so no new key material is involved.
+    # signing key sz1 already has and the public key home already trusts (see
+    # scripts/sign-for-home.sh), so no new key material is involved.
     services.nix-serve = {
       enable = true;
       # The default nix-serve is a Perl app needing Nix's Perl bindings, which
@@ -163,15 +163,16 @@ in {
     system.stateVersion = "25.05";
   };
 
-  t20 = {...}: {
+  home = {lib, ...}: {
     imports = [
       ./hardware/pi.nix
-      ./t20/caddy.nix
+      ./home/caddy.nix
+      ./home/home-assistant.nix
     ];
 
     # Stable-privacy SLAAC derives the interface ID from the prefix, so a
     # prefix change (reconnect, move) would break the FritzBox IPv6 exposure
-    # rule and the AAAA record. Pin the ID instead: t20 is always <prefix>::443.
+    # rule and the AAAA record. Pin the ID instead: home is always <prefix>::443.
     # Same UUID as the auto-generated profile so this replaces it.
     networking.networkmanager.ensureProfiles.profiles.wired = {
       connection = {
@@ -190,13 +191,14 @@ in {
 
     boot.kernel.sysctl = {
       "net.ipv4.ip_forward" = 1;
-      "net.ipv6.conf.all.forwarding" = 1;
+      # mkDefault: the Thread border router sets this one too.
+      "net.ipv6.conf.all.forwarding" = lib.mkDefault 1;
     };
 
     security.sudo.wheelNeedsPassword = false;
 
     # The sz1 key authorizes signatures on paths colmena pushes after
-    # scripts/sign-for-t20.sh signs them — it is load-bearing for deploys, not
+    # scripts/sign-for-home.sh signs them — it is load-bearing for deploys, not
     # only for the substituter below.
     nix.settings.trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
@@ -206,10 +208,12 @@ in {
     # Pull from sz1 first: it has already built this host's closure, and the Pi
     # cannot realistically build anything itself. `extra-` so cache.nixos.org
     # stays in the list. An unreachable substituter is a warning, not an error,
-    # so t20 still deploys when sz1 is off or in Windows.
+    # so home still deploys when sz1 is off or in Windows.
     nix.settings.extra-substituters = ["http://sz1.fritz.box:5000"];
 
     deployment.tags = ["personal"];
+    # The router still knows this machine by its previous hostname. Switch to
+    # home.fritz.box once the renamed system is running and that name resolves.
     deployment.targetHost = "t20.fritz.box";
     deployment.targetUser = "vringar";
 

@@ -7,7 +7,7 @@
 # Flash with:
 #   sudo dd if=result of=/dev/sdX bs=4M status=progress conv=fsync
 #
-# After first boot: use `colmena apply --on t20` to apply the full config.
+# After first boot: use `colmena apply --on home` to apply the full config.
 let
   sources = import ./npins;
   pkgs = import sources.nixpkgs {
@@ -24,7 +24,7 @@ in
       (modulesPath + "/installer/sd-card/sd-image-aarch64.nix")
     ];
 
-    networking.hostName = "t20";
+    networking.hostName = "home";
 
     hardware.enableRedistributableFirmware = true;
     boot.supportedFilesystems = lib.mkForce ["vfat" "ext4"];

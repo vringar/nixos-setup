@@ -1,5 +1,5 @@
 # Public HTTPS edge for the family LLM service (docs/local-llm-service.md,
-# phase 2.5). Only t20:443 faces the internet; it terminates TLS and proxies to
+# phase 2.5). Only home:443 faces the internet; it terminates TLS and proxies to
 # Open WebUI on sz1, which stays LAN-bound. The certificate is a DNS-01
 # *wildcard* so `chat` never appears in Certificate Transparency logs (D9) —
 # that needs the INWX solver, since stock Caddy speaks only HTTP-01 and HTTP-01
@@ -19,7 +19,7 @@
   # and answers from cache instead of ever seeing the record. Caddy then waits
   # for a propagation it cannot observe and never asks Let's Encrypt to
   # validate. Asking INWX's own nameservers side-steps every cache in the path
-  # — t20 resolves through Tailscale's MagicDNS, so there is more than one.
+  # — home resolves through Tailscale's MagicDNS, so there is more than one.
   inwxTls = ''
     tls {
       dns inwx {
@@ -76,12 +76,12 @@ in {
       ${inwxTls}
 
       header Content-Type "text/html; charset=utf-8"
-      respond "<!doctype html><meta name=viewport content=width=device-width><title>t20</title><h1>I'm alive</h1>" 200
+      respond "<!doctype html><meta name=viewport content=width=device-width><title>home</title><h1>I'm alive</h1>" 200
     '';
   };
 
   # INWX API credentials for the DNS-01 challenge. Caddy starts at boot, before
-  # /home is available, so the secret is encrypted to t20's SSH host key rather
+  # /home is available, so the secret is encrypted to home's SSH host key rather
   # than to a user key.
   age.secrets.inwx.file = ../secrets/inwx.age;
   systemd.services.caddy.serviceConfig = {

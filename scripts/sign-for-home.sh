@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sign the t20 NixOS closure with sz1's key so colmena can copy it.
+# Sign the home NixOS closure with sz1's key so colmena can copy it.
 # Run this outside the Claude sandbox (needs sudo for the key file).
 set -euo pipefail
 
@@ -8,11 +8,11 @@ HIVE="$(cd "$(dirname "$0")/.." && pwd)/hive.nix"
 # Keep the built closure alive. nix.gc runs weekly and deletes unrooted paths
 # outright — --delete-older-than only spares profile generations — so without a
 # root here the closure is reaped and the next run rebuilds it from scratch.
-ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/nixos-setup/t20-system"
+ROOT="${XDG_STATE_HOME:-$HOME/.local/state}/nixos-setup/home-system"
 
-echo "Evaluating t20 toplevel..."
+echo "Evaluating home toplevel..."
 drv=$(colmena --config "$HIVE" eval --instantiate -E \
-  '{ nodes, ... }: nodes.t20.config.system.build.toplevel' 2>/dev/null \
+  '{ nodes, ... }: nodes.home.config.system.build.toplevel' 2>/dev/null \
   | tail -1)
 
 echo "Building $drv ..."
@@ -28,4 +28,4 @@ paths=$(nix path-info --recursive "$out")
 printf '%s\n' "$paths" \
   | sudo xargs nix store sign --no-use-registries --key-file "$KEY"
 
-echo "Done. You can now run: colmena apply --on t20"
+echo "Done. You can now run: colmena apply --on home"

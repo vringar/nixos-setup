@@ -201,7 +201,7 @@ in {
 
   # --- Family LLM service frontend (docs/local-llm-service.md, phase 2) ---
   # Reaches llama-swap over localhost; reachable itself only from the LAN
-  # (t20's Caddy proxies it in phase 2.5). State dataset: hardware/sz1.nix.
+  # (home's Caddy proxies it in phase 2.5). State dataset: hardware/sz1.nix.
   services.open-webui = {
     enable = true;
     # Bound to all interfaces, but the router never forwards this port and
@@ -231,7 +231,7 @@ in {
       WEBUI_URL = "https://chat.home.zabka.it";
       # Closed permanently: the admin panel creates users directly, so
       # self-registration is never needed — and this login is the public
-      # perimeter once the t20 edge lands (D1).
+      # perimeter once the home edge lands (D1).
       ENABLE_SIGNUP = "False";
       # Off by default upstream, which is what made the corpus reconciler's
       # key uncreatable. Note the plural: the singular name does nothing.

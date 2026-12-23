@@ -4,7 +4,7 @@
 #
 # On sz1 because OCR wants CPU and the documents want the ZFS pool. Reach is
 # deliberately confined to the LAN — this holds financial records, and the
-# wildcard already terminating TLS on t20 would otherwise put them one config
+# wildcard already terminating TLS on home would otherwise put them one config
 # line away from the open internet.
 {
   config,

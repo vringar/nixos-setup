@@ -1,5 +1,7 @@
 # Design: Family-facing local LLM service on sz1
 
+The host this document calls t20 was renamed to `home` on 2026-12-23.
+
 Status: in progress — phases 0, 0.5, 1, 2, 2.5 complete and phase 3 running; `https://chat.home.zabka.it` is live end to end (verified 2026-08-06, production Let's Encrypt wildcard, `chat` absent from the CT logs). The corpus (5,582 articles) is a Nix derivation and the reconciler loads it into Open WebUI; the API key is stored and change detection is verified converging (2026-08-25), with the initial load still in progress. Cleanup owed from the debugging: duplicate attachments and orphaned file rows (see "Reconciler debt"). Phase 4 (evaluation) next. Outstanding on the edge: IPv6 is configured but not yet active (t20 needs the pinned `::443` address applied and a FritzBox IPv6 exposure rule), so the service is IPv4-only for now.
 
 ## Context

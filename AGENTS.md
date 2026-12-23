@@ -18,7 +18,7 @@ nixos-setup/
 ├── user/                 # User definition (groups, shell, packages)
 ├── apps/                 # Custom Nix packages (claude-sandbox, crosslink, rtk, etc.)
 ├── secrets/              # agenix-encrypted secrets (WireGuard, etc.)
-├── scripts/              # Utility scripts (e.g. sign-for-t20.sh)
+├── scripts/              # Utility scripts (e.g. sign-for-home.sh)
 ├── tests/                # Python tests for update-pins.py
 └── npins/                # Pinned dependencies (DO NOT EDIT DIRECTLY)
 ```
@@ -135,12 +135,12 @@ Custom options use the `my.*` namespace, defined in `home-manager/baseline.nix`.
 | sz1  | AMD      | ZFS        | Desktop workstation |
 | sz2  | x86      | Btrfs+LUKS | Thin-client laptop, never builds |
 | sz3  | Intel    | Btrfs+LUKS | Laptop |
-| t20  | Raspberry Pi 3 | ext4 | Headless server: internet-facing Caddy |
+| home | Raspberry Pi 3 | ext4 | Headless server: internet-facing Caddy, Home Assistant |
 
-sz1 and sz3 have tag `@personal` and allow local deployment. sz2 and t20 have tag `@personal` but are
+sz1 and sz3 have tag `@personal` and allow local deployment. sz2 and home have tag `@personal` but are
 remote-only: sz1 builds their closures and colmena pushes them.
 
-t20 terminates TLS on :443 for `*.home.zabka.it` and proxies to sz1. It is the
+home terminates TLS on :443 for `*.home.zabka.it` and proxies to sz1. It is the
 only host exposed to the internet.
 
 `modules/ghidra-server.nix` is not imported by any host — the Ghidra server is
