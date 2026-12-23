@@ -68,6 +68,12 @@ in {
     ];
     nix.settings.secret-key-files = ["/etc/nix/signing-key.sec"];
 
+    # DDC/CI: loads i2c-dev so Powerdevil's libddcutil can find the monitors
+    # (without /dev/i2c-* the brightness widget has no sliders).
+    hardware.i2c.enable = true;
+    users.users.vringar.extraGroups = ["i2c"];
+    environment.systemPackages = [pkgs.ddcutil];
+
     # lix-src is pinned to Lix's main branch, so this host runs a Lix ahead of
     # what nixpkgs validates: nixpkgs only tests nix-serve-ng against
     # lixPackageSets.stable. Lix main dropped `enum class HashFormat` and
