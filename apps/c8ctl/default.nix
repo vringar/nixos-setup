@@ -1,17 +1,17 @@
 {pkgs}:
 pkgs.buildNpmPackage (finalAttrs: {
   pname = "c8ctl";
-  version = "4.8.0-alpha.156";
+  version = "4.8.0-alpha.158";
 
   src = pkgs.fetchFromGitHub {
     owner = "camunda";
     repo = "c8ctl";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-kng4Latlf6tqVn4ohWJopg8208AQ4Z1yhhj0fqx58wM=";
+    hash = "sha256-smdXSQGMLi597Qsrbsr8h8DW+lMESOCaikt8SLslHvg=";
   };
 
   nodejs = pkgs.nodejs_22;
-  npmDepsHash = "sha256-EZVmqjmRTphaszElZwhAVmdImlwK2cD2ayZZXIXloPQ=";
+  npmDepsHash = "sha256-CEGKWF91C9SFT7r/lYrk6HPylNITMTRogmz56wNq7kI=";
   npmDepsFetcherVersion = 2;
   npmFlags = ["--ignore-scripts"];
   npmBuildScript = "build:dist";
