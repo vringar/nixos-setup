@@ -11,6 +11,11 @@
 
   hardware.enableRedistributableFirmware = true;
 
+  # The Pi sits in a bedroom: keep the power and activity LEDs dark.
+  services.udev.extraRules = ''
+    SUBSYSTEM=="leds", KERNEL=="ACT|PWR", ATTR{trigger}="none", ATTR{brightness}="0"
+  '';
+
   fileSystems."/" = {
     device = "/dev/disk/by-label/NIXOS_SD";
     fsType = "ext4";
