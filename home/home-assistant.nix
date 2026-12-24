@@ -10,7 +10,11 @@
 # The ZBT-2 must carry OpenThread RCP firmware. Home Assistant only flashes that
 # itself on Home Assistant OS, so it is done by hand with
 # universal-silabs-flasher (--profile zbt2).
-{lib, ...}: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   # The link the Pi actually uses: Matter and Thread bind to exactly one. Switch
   # to "enu1u1u1" if it ends up on a cable.
   lan = "wlan0";
@@ -148,6 +152,11 @@ in {
   systemd.services.matterjs-server = {
     startLimitIntervalSec = 0;
     serviceConfig = {
+      # A power cut leaves its lock files behind, and after the reboot the
+      # process ID in them can belong to another service, so it takes the
+      # storage for in use. systemd already runs only one instance. The trailing
+      # slash matters: the directory is a symlink, which find would not enter.
+      ExecStartPre = "${pkgs.findutils}/bin/find %S/matterjs-server/ -name matter.lock -delete";
       Restart = "on-failure";
       RestartSec = 10;
     };
