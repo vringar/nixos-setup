@@ -21,12 +21,23 @@
   thread = "wpan0";
   # Only for the firewall: Home Assistant keeps its own copy, set in its UI.
   haPort = 8123;
-  # Lamps that dim with the sun, see python_scripts/follow_sun.py, and the slider
-  # that holds each one's level after sunset. The lamps are groups, made in the UI.
-  sunLamps = {
-    "light.living_room_lamps" = "input_number.living_room_night_level";
-    "light.hallway_lamps" = "input_number.hallway_night_level";
-  };
+  # Bulbs that dim with the sun, see python_scripts/follow_sun.py, and the slider
+  # that holds each one's level after sunset. A new bulb has to be added here.
+  # Bulbs, not their groups: after a wall switch they come online seconds apart,
+  # and a group is on as soon as the first one is.
+  roomBulbs = slider: bulbs: lib.genAttrs bulbs (_: "input_number.${slider}");
+  sunLamps =
+    roomBulbs "living_room_night_level" [
+      "light.living_room_first_light_bulb_inner_lamp"
+      "light.living_room_second_lightbulb_inner_lamp"
+      "light.living_room_first_lightbulb_outer_lamp"
+      "light.outer_lamp_second_bulb"
+    ]
+    // roomBulbs "hallway_night_level" [
+      "light.hallway_floor_lamp_1"
+      "light.hallway_hallway_lampe_2"
+      "light.hallway_hallway_lamp_3"
+    ];
   followSun = data: {
     action = "python_script.follow_sun";
     data = {lamps = sunLamps;} // data;
@@ -101,8 +112,10 @@ in {
         {
           id = "lamps_start_at_the_suns_level";
           alias = "Lamps start at the sun's level";
-          # Both lamps can be switched on at once.
+          # Bulbs come online together, all of them after a power cut. The
+          # default limit is 10 runs.
           mode = "parallel";
+          max = 20;
           triggers = {
             trigger = "state";
             entity_id = lib.attrNames sunLamps;
@@ -114,12 +127,12 @@ in {
         {
           id = "lamps_follow_their_night_level";
           alias = "Lamps follow their night level";
-          # One move at a time, each waiting for the lamp to arrive: one still on
+          # One move at a time, each waiting for the bulbs to arrive: one still on
           # its way looks like it was set by hand.
           mode = "queued";
           triggers = {
             trigger = "state";
-            entity_id = lib.attrValues sunLamps;
+            entity_id = lib.unique (lib.attrValues sunLamps);
             not_from = ["unavailable" "unknown"];
             not_to = ["unavailable" "unknown"];
           };

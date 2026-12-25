@@ -1,6 +1,6 @@
-# Dims lamps with the sun: 100 % by day, fading to each lamp's night level over
+# Dims bulbs with the sun: 100 % by day, fading to each one's night level over
 # roughly the last hour before sunset, and back up after sunrise. It never turns
-# a lamp on.
+# a bulb on. A "lamp" below is one light entity, here a single bulb.
 #
 # Home Assistant runs this as python_script.follow_sun, in a sandbox that allows
 # no imports. The automations in ../home-assistant.nix start it with:

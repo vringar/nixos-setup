@@ -13,7 +13,7 @@ HALLWAY_SLIDER = "input_number.hallway_night_level"
 LAMPS = {LIVING: LIVING_SLIDER, HALLWAY: HALLWAY_SLIDER}
 
 
-def run(sun, lamps, living_level=40, **data):
+def run(sun, lamps, living_level=40, sliders=LAMPS, **data):
     """The brightness each lamp was set to. `lamps` maps a lamp to its
     brightness before (None: off)."""
     states = {
@@ -36,7 +36,7 @@ def run(sun, lamps, living_level=40, **data):
         states=SimpleNamespace(get=states.get), services=SimpleNamespace(call=call)
     )
     code = compile(SCRIPT.read_text(), str(SCRIPT), "exec")
-    exec(code, {"hass": hass, "data": {"lamps": LAMPS, **data}})
+    exec(code, {"hass": hass, "data": {"lamps": sliders, **data}})
     return calls
 
 
@@ -93,3 +93,27 @@ def test_a_moved_slider_leaves_a_lamp_set_by_hand_alone():
 def test_a_moved_slider_changes_nothing_by_day():
     moved = {"slider_moved": LIVING_SLIDER, "slider_before": 40.0}
     assert run(30, {LIVING: 255}, living_level=20, **moved) == {}
+
+
+# Two bulbs in one room.
+INNER, OUTER = "light.inner_bulb", "light.outer_bulb"
+ROOM = {INNER: LIVING_SLIDER, OUTER: LIVING_SLIDER}
+
+
+def test_a_returning_bulb_is_set_and_its_neighbour_left_alone():
+    lamps = {INNER: 102, OUTER: 255}
+    assert run(-20, lamps, sliders=ROOM, switched_on=OUTER) == {OUTER: 102}
+
+
+def test_a_bulb_set_by_hand_does_not_stop_its_neighbour_fading():
+    lamps = {INNER: 80, OUTER: 255}
+    assert run(2.6, lamps, sliders=ROOM, sun_before=7) == {OUTER: 178}
+
+
+def test_a_slider_takes_all_its_bulbs_along():
+    lamps = {INNER: 102, OUTER: 102}
+    moved = {"slider_moved": LIVING_SLIDER, "slider_before": 40.0}
+    assert run(-20, lamps, living_level=20, sliders=ROOM, **moved) == {
+        INNER: 51,
+        OUTER: 51,
+    }
