@@ -1,6 +1,6 @@
 # Home Assistant for the house lights. The IKEA KAJPLATS bulbs speak Matter over
 # Thread, so three services cooperate: otbr-agent bridges the Thread mesh to the
-# LAN through a Connect ZBT-2, matterjs-server is the Matter controller, and Home
+# LAN through a Connect ZBT-2, rs-matter-server is the Matter controller, and Home
 # Assistant drives both. The Govee H6641 is controlled over the LAN and needs
 # "LAN Control" switched on in the Govee app.
 #
@@ -10,15 +10,12 @@
 # The ZBT-2 must carry OpenThread RCP firmware. Home Assistant only flashes that
 # itself on Home Assistant OS, so it is done by hand with
 # universal-silabs-flasher (--profile zbt2).
-{
-  lib,
-  pkgs,
-  ...
-}: let
+{lib, ...}: let
   # The link the Pi actually uses: Matter and Thread bind to exactly one. Switch
   # to "enu1u1u1" if it ends up on a cable.
   lan = "wlan0";
   thread = "wpan0";
+  rsMatterServer = import ../apps/rs-matter-server {sources = import ../npins;};
   # Only for the firewall: Home Assistant keeps its own copy, set in its UI.
   haPort = 8123;
   # Bulbs that dim with the sun, see python_scripts/follow_sun.py, and the slider
@@ -156,22 +153,56 @@ in {
     ["automations" "scenes" "scripts"]
     ++ ["L+ /var/lib/hass/python_scripts - - - - ${./python_scripts}"];
 
-  services.matterjs-server = {
-    enable = true;
-    extraArgs = ["--primary-interface=${lan}"];
-  };
-  # It exits if the interface has no IPv6 address yet, which Wi-Fi can still
-  # lack once network-online.target is reached, and upstream never retries.
-  systemd.services.matterjs-server = {
+  systemd.services.rs-matter-server = {
+    description = "Matter controller for Home Assistant";
+    wantedBy = ["multi-user.target"];
+    wants = ["network-online.target"];
+    after = ["network-online.target"];
+    # It exits if the interface has no IPv6 address yet, which Wi-Fi can still
+    # lack once network-online.target is reached.
     startLimitIntervalSec = 0;
     serviceConfig = {
-      # A power cut leaves its lock files behind, and after the reboot the
-      # process ID in them can belong to another service, so it takes the
-      # storage for in use. systemd already runs only one instance. The trailing
-      # slash matters: the directory is a symlink, which find would not enter.
-      ExecStartPre = "${pkgs.findutils}/bin/find %S/matterjs-server/ -name matter.lock -delete";
+      # It has no authentication, and by default listens on every address. The
+      # import is read only until it has a fabric. Leave the flag in: without it
+      # an empty state directory gets a new fabric, which the bulbs don't know.
+      ExecStart = lib.escapeShellArgs [
+        (lib.getExe rsMatterServer)
+        "--listen=127.0.0.1:5580"
+        "--storage-path=%S/rs-matter-server"
+        "--import-matterjs=%S/rs-matter-server/import-matterjs"
+        "--mdns-interfaces=${lan}"
+        "--disable-bluetooth"
+      ];
       Restart = "on-failure";
       RestartSec = 10;
+
+      StateDirectory = "rs-matter-server";
+      StateDirectoryMode = "0700";
+      DynamicUser = true;
+      AmbientCapabilities = [""];
+      CapabilityBoundingSet = [""];
+      LockPersonality = true;
+      NoNewPrivileges = true;
+      PrivateTmp = true;
+      PrivateUsers = true;
+      # No ProcSubset: it reads /proc/net/if_inet6 to keep temporary addresses
+      # out of what it advertises.
+      ProtectClock = true;
+      ProtectControlGroups = true;
+      ProtectHome = true;
+      ProtectHostname = true;
+      ProtectKernelLogs = true;
+      ProtectKernelModules = true;
+      ProtectKernelTunables = true;
+      ProtectProc = "invisible";
+      ProtectSystem = "strict";
+      RestrictAddressFamilies = ["AF_INET" "AF_INET6" "AF_NETLINK" "AF_UNIX"];
+      RestrictNamespaces = true;
+      RestrictRealtime = true;
+      RestrictSUIDSGID = true;
+      SystemCallArchitectures = "native";
+      SystemCallFilter = ["@system-service" "~@privileged"];
+      UMask = "0077";
     };
   };
 

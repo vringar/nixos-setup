@@ -240,6 +240,19 @@
       "url": "https://github.com/nix-community/plasma-manager/archive/d6a5bbf2124e734318b295fc6ed482611bf210dc.tar.gz",
       "hash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg="
     },
+    "rs-matter-server": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "vringar",
+        "repo": "rs-matter-server"
+      },
+      "branch": "import-new-devices",
+      "submodules": false,
+      "revision": "d1c6d99d502e0a29b86ba0977ec2fb2bfa3984ff",
+      "url": "https://github.com/vringar/rs-matter-server/archive/d1c6d99d502e0a29b86ba0977ec2fb2bfa3984ff.tar.gz",
+      "hash": "sha256-RcyhnmZ5RgJTZ95/8HKp83jbsVByPmWfwba+Y9cqlZA="
+    },
     "rtk": {
       "type": "GitRelease",
       "repository": {
