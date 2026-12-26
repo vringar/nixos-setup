@@ -108,6 +108,7 @@
   };
   cpitd = import ../apps/crosslink/cpitd.nix {inherit pkgs sources;};
   rtk = import ../apps/rtk {inherit pkgs sources;};
+  jjack = import ../apps/jjack {inherit pkgs sources;};
   # Track Anthropic's release manifest directly rather than waiting on nixpkgs.
   claude-code = pkgs.claude-code.override {
     manifest = lib.importJSON ../apps/claude-code/manifest.zst.json;
@@ -154,11 +155,31 @@
       args = [];
     };
   };
+  # Upstream's jjack skill and README, from the pinned source, as references of
+  # our stacked-prs skill. The skill loses its frontmatter, so that it is not
+  # found as a skill of its own, and gets our rules on top.
+  jjackOverride = pkgs.writeText "jjack-override.md" ''
+    > **Local override.** The rules in [../SKILL.md](../SKILL.md) override this
+    > file. Run `submit`, `land`, `sync`, `adopt` and `close` only when the user
+    > asked for it; only `status` and `--dry-run` are free to run. The README
+    > mentioned below is [jjack-readme.md](jjack-readme.md).
+  '';
+  addJjackReferences = ''
+    chmod -R u+w $out
+    mkdir -p $out/stacked-prs/references
+    {
+      cat ${jjackOverride}
+      ${pkgs.gawk}/bin/awk 'NR == 1 && /^---$/ {f = 1; next} f && /^---$/ {f = 0; next} !f' \
+        ${sources.jjack}/skills/jjack/SKILL.md
+    } > $out/stacked-prs/references/jjack.md
+    cp ${sources.jjack}/README.md $out/stacked-prs/references/jjack-readme.md
+  '';
   baseSkills = pkgs.runCommand "base-skills" {} ''
     mkdir -p $out
     cp -r ${nucleus}/skills/. $out/
     chmod -R u+w $out
     cp -r ${skillsDir}/. $out/
+    ${addJjackReferences}
   '';
   mergedSkills = pkgs.runCommand "merged-skills" {} ''
     mkdir -p $out
@@ -171,6 +192,7 @@
     cp -r ${skillsDir}/. $out/
     chmod -R u+w $out
     cp -r ${workSkillsDir}/. $out/
+    ${addJjackReferences}
   '';
   baseAgents = pkgs.runCommand "base-agents" {} ''
     mkdir -p $out
@@ -213,6 +235,9 @@ in {
       export CLAUDE_CONFIG_DIR="''${XDG_CONFIG_HOME:-$HOME/.config}/claude"
     '';
 
+    # jjack refuses to run without a prefix for the branches it pushes.
+    programs.jujutsu.settings.jjack.branchPrefix = "${config.home.username}/";
+
     programs.bash.shellAliases = {xl = "crosslink";};
     programs.zsh.shellAliases = {xl = "crosslink";};
 
@@ -244,6 +269,7 @@ in {
         crosslink
         cpitd
         rtk
+        jjack
         pkgs.jq
         pkgs.uv
         claude-code

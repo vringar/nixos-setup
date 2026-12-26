@@ -168,6 +168,22 @@
       "url": "https://api.github.com/repos/bigskysoftware/htmx/tarball/refs/tags/v4.0.2",
       "hash": "sha256-QGpGYoEk+bxflA3i3URrYrklw3qhvtlltO4HvE1czno="
     },
+    "jjack": {
+      "type": "GitRelease",
+      "repository": {
+        "type": "GitHub",
+        "owner": "david-crespo",
+        "repo": "jjack"
+      },
+      "pre_releases": false,
+      "version_upper_bound": null,
+      "release_prefix": null,
+      "submodules": false,
+      "version": "v0.1.1",
+      "revision": "d3839fc3c0fe310da8eca924408d08363615f918",
+      "url": "https://api.github.com/repos/david-crespo/jjack/tarball/refs/tags/v0.1.1",
+      "hash": "sha256-qavrjc8QnnBpFtKm8u3yMloJUEDqQ81YPQhXrvJ2BNE="
+    },
     "lix-src": {
       "type": "Git",
       "repository": {
