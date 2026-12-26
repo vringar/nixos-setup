@@ -161,8 +161,8 @@
   jjackOverride = pkgs.writeText "jjack-override.md" ''
     > **Local override.** The rules in [../SKILL.md](../SKILL.md) override this
     > file. Run `submit`, `land`, `adopt` and `close` only when the user asked for
-    > it; `status`, `sync` and `--dry-run` are free to run. The README mentioned
-    > below is [jjack-readme.md](jjack-readme.md).
+    > it. `status` and `--dry-run` are free to run, and `sync` once the check in
+    > our rules passes. The README mentioned below is [jjack-readme.md](jjack-readme.md).
   '';
   addJjackReferences = ''
     chmod -R u+w $out

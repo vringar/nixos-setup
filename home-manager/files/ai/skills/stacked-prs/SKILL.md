@@ -122,8 +122,12 @@ run before every submit.
 
 - Run `submit`, `land`, `close` and `adopt` only when the user asked for it:
   others see the result.
-- Run `sync` whenever it is needed, without asking. It abandons only changes whose
-  content is in the merged PR, and refuses otherwise. Mention it in one line.
+- Run `sync` without asking, but only once `jjack status <file>` says "No local
+  changes since the last submit" for the merged PRs. jjack's own check has a gap:
+  if you pushed two edits and then took one back locally, it still drops the
+  change, and the take-back is lost. The same goes for the sync inside `land`. If
+  there are local changes, move them into a new change on top first. With `-r`
+  there is no status, so compare the change with the merged PR yourself.
 - Never `jj push` or `jj git push` changes that jjack manages. Their branches on
   GitHub hold different commits from the local ones.
 - Never pass `--discard-remote-changes` or `--overwrite-github` without approval.
