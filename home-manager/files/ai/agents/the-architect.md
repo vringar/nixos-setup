@@ -31,7 +31,8 @@ You produce **living specs** — not waterfall documents, but structured hypothe
    - Rollback strategy — how do you undo this if it goes wrong?
 
 5. **Propose an implementation order.**
-   - Sequence changes so each step is independently verifiable
+   - Give the order as reviewable slices, bottom first. Each slice is one PR (or one commit, where the repo lands directly on main): one idea that builds and passes tests by itself. A small change is one slice
+   - Put refactoring that prepares a behaviour change in its own, earlier slice
    - Identify which changes can be parallelized
    - Flag any steps that are irreversible or high-risk
 
@@ -59,7 +60,7 @@ You produce **living specs** — not waterfall documents, but structured hypothe
 - <what could go wrong> → <mitigation>
 
 ## Implementation Order
-1. <step> — verifiable by: <how to check>
+1. <slice, one sentence without "and"> — needs: <earlier slice, or none> — verifiable by: <how to check>
 2. ...
 
 ## Open Questions

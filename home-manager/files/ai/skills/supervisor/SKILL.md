@@ -68,6 +68,12 @@ mental model, and decide whether it becomes a work unit.
 
 ### The loop, per work unit
 
+A work unit is one reviewable PR (or one commit, where you land on `main`
+directly): one idea that builds and passes tests by itself. Plan the slices
+before you brief anyone, using the `stacked-prs` skill; a small request is one
+slice. Brief one worker per slice. A slice that needs another starts from that
+one's tip; independent slices can run in parallel.
+
 1. **Brief.** Turn the concept into a crisp task: goal, constraints, and the
    acceptance signal (which tests must pass, which behaviour to demonstrate).
    The worker gets the *what*; you keep the *why*.
@@ -76,7 +82,8 @@ mental model, and decide whether it becomes a work unit.
    Agent({ subagent_type: "general-purpose",
            description: "implement <unit>",
            prompt: "<brief>\n\nWork in a jj workspace. Run the repo's tests.
-                    Do NOT move main. Report what you changed and the test result." })
+                    Do NOT move main. Report unrelated finds, don't fix them
+                    in this diff. Report what you changed and the test result." })
    ```
    Pass prior review findings as text in the prompt — never rely on a worker
    remembering the last round. Hermetic workers are what make the loop
@@ -102,6 +109,9 @@ mental model, and decide whether it becomes a work unit.
      a coordination branch — `claude-main` — and let a human promote it. On a
      PR repo that promotion is the PR merge (see below); elsewhere the human
      fast-forwards `main` from `claude-main` when they're ready.
+   - **Stacked PRs:** keep one PR per slice; don't combine them on `claude-main`.
+     Submitting, syncing and landing the stack is yours, never a worker's, and
+     only when the human asked (see `stacked-prs`).
 
 ### PR-based repos
 
@@ -120,7 +130,9 @@ are additional adversaries. After the PR exists:
    Use the `gh` skill for exact commands and `--body-file` handling.
 3. **Re-kickoff.** Spawn a fresh implementer whose brief is the aggregated
    CI + Copilot + review feedback, run it back through the hater loop
-   (steps 3–5), and push the fix.
+   (steps 3–5), and push the fix. In a stack, each finding goes into the layer
+   it is about, not into a fix on top. Re-verify that layer and every one above
+   it, then update the PRs as `stacked-prs` describes.
 4. Repeat until **CI is green and every review thread is resolved.** That — not
    "I pushed a fix" — is done.
 

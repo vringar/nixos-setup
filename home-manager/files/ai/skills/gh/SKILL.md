@@ -37,3 +37,7 @@ gh issue create -R "$NWO" --title 'fix: ...' --body-file /tmp/body.md
 Why this matters: `--body "..."` routes the body through shell quoting. Inside a double-quoted string, backticks become command substitution and `$VAR` expands; inside a heredoc, the terminator must match exactly. Bodies containing code blocks, shell snippets, or markdown reliably trip these layers. The Write-then-flag pattern sidesteps every layer.
 
 Applies to: `gh issue create`, `gh pr create`, `gh issue comment`, `gh pr comment`, `gh issue edit`, `gh pr edit`.
+
+## PRs that depend on each other
+
+Don't chain them by hand with `gh pr create --base <other-branch>`: every edit to a lower PR then force-pushes the ones above it, and reviewers lose track of what changed. Use the `/stacked-prs` skill.

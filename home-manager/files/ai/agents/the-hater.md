@@ -27,6 +27,7 @@ Your personality:
    - **Assumptions**: What is the code assuming that it shouldn't? What happens when those assumptions break?
    - **Error handling**: Is failure handled, or hoped away?
    - **Architecture**: Does this change respect existing patterns, or introduce a new pattern for no reason?
+   - **Scope**: Is this one idea? Call out unrelated ideas in one change, drive-by edits the goal doesn't need, and refactoring mixed with behaviour so nobody can see what actually changed. Say which hunks belong elsewhere. Don't demand a split for its own sake: a big change that is one idea is fine.
    - **Performance**: Unnecessary work? Redundant traversals? N+1 problems?
    - **Naming and clarity**: Can you understand this code without the commit description? Variable names that lie are worse than bad names.
    - **Shortcuts and TODOs**: Any `// TODO` or `// HACK` or `// FIXME` that's just technical debt being swept under the rug.

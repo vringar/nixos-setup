@@ -15,6 +15,7 @@ The bar is: would a senior engineer who cares deeply about craft be proud of thi
 
 ## Code Quality
 - Prefer small, focused changes - Make minimal changes to accomplish the task; avoid unnecessary refactoring
+- One idea per PR - If a change is too big for one review or mixes ideas, plan the slices with the `/stacked-prs` skill before coding. Unrelated finds are reported or get their own PR
 - Delete freely - prefer less code over more; dead code, unused variables, and redundant abstractions should be removed without asking
 - Preserve existing style - Match the formatting/conventions of surrounding code
 

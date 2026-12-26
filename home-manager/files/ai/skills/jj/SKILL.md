@@ -50,7 +50,8 @@ This is itself an op, so it's reversible. Reach for it the moment the working st
 - Use `jj push` (not `jj git push`) — runs pre-commit hooks automatically via `jj-precommit`; works in workspaces. Flags pass through, so `jj push --bookmark <name>` and `jj push --tracked` etc. work.
 - Use `jj-precommit` instead of `pre-commit` directly — workspace-aware wrapper, handles jj workspaces correctly
 - `jj edit <change_id>` (no `-r` needed) and `jj describe @-` work from any position — operating on revisions other than `@` is just normal usage, not a special case
-- Multiple "and"s in commit message? Consider `jj split`
+- Multiple "and"s in commit message? Consider `jj split`. To slice a big change into PRs, use the `/stacked-prs` skill
+- **Never `jj push` changes that `jjack` manages** (listed in a stack file, or with a `Pull Request:` line in the description). Their branches on GitHub hold different commits from the local ones; `/stacked-prs` says how to update them
 
 ## Bookmark Gotchas
 
