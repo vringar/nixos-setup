@@ -110,8 +110,8 @@ one's tip; independent slices can run in parallel.
      PR repo that promotion is the PR merge (see below); elsewhere the human
      fast-forwards `main` from `claude-main` when they're ready.
    - **Stacked PRs:** keep one PR per slice; don't combine them on `claude-main`.
-     Submitting, syncing and landing the stack is yours, never a worker's, and
-     only when the human asked (see `stacked-prs`).
+     Submitting, syncing and landing the stack is yours, never a worker's.
+     Submit and land only when the human asked (see `stacked-prs`).
 
 ### PR-based repos
 
@@ -138,9 +138,9 @@ are additional adversaries. After the PR exists:
 
 ### Guardrails
 
-- **Don't thrash.** If two implement→review rounds don't converge, or a VCS
-  operation doesn't do what you expected, STOP and ask the human. Never chain
-  blind fixes: one VCS op → verify → proceed or stop.
+- **Don't thrash.** If two implement→review rounds don't converge, STOP
+  and ask the human. If a VCS operation doesn't do what you expected, undo it
+  and try one other way; ask if that fails too. Never chain blind fixes.
 - **Stay hermetic.** Fresh worker context each round; findings passed as input,
   not accumulated in a long conversation.
 - **Record decisions on the board.** When you make a design call, post it to the

@@ -120,10 +120,10 @@ run before every submit.
 
 **Our rules override those two files:**
 
-- Run `submit`, `land`, `close`, `adopt` **and `sync`** only when the user asked
-  for it. Upstream calls `sync` safe and tells you to run it as a fix. For us it
-  is not: `sync`, and `land` through it, abandons the merged changes, and we never
-  abandon without being told to. `sync --dry-run` is the safe one.
+- Run `submit`, `land`, `close` and `adopt` only when the user asked for it:
+  others see the result.
+- Run `sync` whenever it is needed, without asking. It abandons only changes whose
+  content is in the merged PR, and refuses otherwise. Mention it in one line.
 - Never `jj push` or `jj git push` changes that jjack manages. Their branches on
   GitHub hold different commits from the local ones.
 - Never pass `--discard-remote-changes` or `--overwrite-github` without approval.
@@ -148,8 +148,8 @@ top tip.
    Test that layer and every one above it, then dry-run and submit again with
    `-m "<what changed>"`.
 4. `jjack land <file>` when the user says to land. It merges from the bottom up;
-   `--upto <tip>` stops earlier. If PRs were merged on GitHub instead, show
-   `jjack sync <file> --dry-run` and ask before the real sync.
+   `--upto <tip>` stops earlier. If PRs were merged on GitHub instead, run
+   `jjack sync <file>`.
 
 ## When not to use jjack
 

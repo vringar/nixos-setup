@@ -35,6 +35,8 @@ jj op log --limit 10        # find the op id from before things broke
 jj op restore <op-id>       # rewinds the entire repo, including the working copy
 ```
 
+It rewinds every workspace of the repo. If others are working in it, undo only your own operation instead: `jj op revert <op-id>`.
+
 This is itself an op, so it's reversible. Reach for it the moment the working state stops matching expectation — every extra command after a bad op makes recovery harder.
 
 ## Conflict Resolution

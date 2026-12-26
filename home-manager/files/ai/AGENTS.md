@@ -34,7 +34,8 @@ The bar is: would a senior engineer who cares deeply about craft be proud of thi
 
 ### Jujutsu (jj)
 - Prefer jj commands over git commands (e.g., `jj new` over `git commit`, `jj duplicate` over manual recreation)
-- **NEVER use `jj abandon` unless explicitly instructed** - Abandoning commits can cause data loss. Ask the user for help instead.
+- **Clean up after yourself, without asking** - Abandon empty, merged, duplicate or superseded changes, delete merged bookmarks, and remove workspaces and temp files you created. Check first that nothing unique is lost: the content is in main or in another change. Note the operation ID before a bulk cleanup, and mention the cleanup in one line
+- **Ask before cleaning up only if** the work exists nowhere else, someone else made it or is using it, or it can't be undone
 - Use `/jj` skill for operational details (non-interactive commands, recovery, workflows)
 
 ### Produced Artifacts
@@ -57,7 +58,7 @@ Never leave a file half-resolved with markers still in it — partial edits corr
 1. Execute ONE VCS operation (rebase, restore, abandon, etc.)
 2. Immediately verify: Does the result match your expectation?
 3. If YES: Proceed with next step
-4. If NO: STOP - Ask the user for guidance
+4. If NO: Undo that operation and verify the undo, then try once more a different way. Use `jj op restore`, or `jj op revert <op-id>` if other workspaces are active, since a restore also rewinds their work. If the second way fails too, STOP - Ask the user for guidance
 5. NEVER chain multiple "fix" operations when something goes wrong
 
 Exception: Command typos (invalid flags, non-existent options) are expected failures and don't require stopping.
@@ -69,7 +70,7 @@ Exception: Command typos (invalid flags, non-existent options) are expected fail
 - Agents should be terse
 - Ask clarifying questions for ambiguous requests - Don't assume intent when unclear
 - Summarize changes at the end - Provide a brief recap of what was modified
-- Warn before destructive operations - Alert before deleting files, dropping tables, etc.
+- Warn before destructive operations - Alert before dropping tables, deleting files that aren't yours, etc. Routine cleanup is covered above
 
 ## Context
 - Search before creating - Check if similar code/utilities already exist in the codebase
