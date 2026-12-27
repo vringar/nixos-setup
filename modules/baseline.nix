@@ -36,6 +36,9 @@ in {
     dates = "weekly";
     options = "--delete-older-than 30d";
   };
+  # An overdue collection starts during boot. Let home-manager activate first:
+  # it calls nix-build, holds up the login screen and gives up after 5 minutes.
+  systemd.services.nix-gc.after = ["home-manager-vringar.service"];
 
   # Clear /tmp on every boot
   boot.tmp.cleanOnBoot = true;
