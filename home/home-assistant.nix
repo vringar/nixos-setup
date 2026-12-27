@@ -34,6 +34,9 @@
       "light.hallway_floor_lamp_1"
       "light.hallway_hallway_lampe_2"
       "light.hallway_hallway_lamp_3"
+      "light.hallway_hallway_second_fixture_lamp_1"
+      "light.hallway_hallway_second_fixture_lamp_2"
+      "light.hallway_hallway_second_fixture_lamp_3"
     ];
   followSun = data: {
     action = "python_script.follow_sun";
